@@ -15,447 +15,705 @@
     <meta name="google-site-verification" content="qZh0-KR6pqagnI8YvBGdswfmuWFIuFODqzn_bljti8g" />
 
     <title>DIVE | Company Research</title>
-
+</style>
     <style>
-        * {
-            box-sizing: border-box;
-        }
+/* DIVE — GLOBAL DESIGN SYSTEM */
 
-        body {
-            background-color: #e6f0ff;
-            color: #222222;
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 25px;
-        }
+:root {
+    --bg: #071329;
+    --sidebar: #0B1730;
+    --card: #12233D;
+    --card-hover: #192E4B;
+    --border: #263B54;
+    --green: #10B981;
+    --green-light: #34D399;
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+}
 
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            background-color: #111827;
-            padding: 15px 25px;
-            border-radius: 12px;
-            margin-bottom: 40px;
-        }
-
-        .logo {
-            color: white;
-            font-size: 26px;
-            font-weight: bold;
-        }
-
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            margin-left: 15px;
-            font-size: 15px;
-        }
-
-        .nav-links a:hover {
-            color: #60a5fa;
-        }
-
-        header {
-            text-align: center;
-            margin: 40px 0;
-        }
-
-        h1 {
-            font-size: 40px;
-            margin-bottom: 10px;
-        }
-
-        section {
-            max-width: 900px;
-            margin: 40px auto;
-        }
-
-        #companies,
-        #research {
-            text-align: center;
-        }
-
-        .company-list {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            margin-top: 25px;
-        }
-
-        .company-card {
-            background-color: white;
-            padding: 22px;
-            width: 100%;
-            max-width: 300px;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px (0, 0, 0, 0.12);
-            text-align: left;
-            margin: 12px auto;
-            overflow-wrap: anywhere;
-        }
-
-        .company-card h3 {
-            color: #007bff;
-            margin-top: 0;
-        }
-
-        .company-heading {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 18px;
-        }
-
-        .company-heading h3 {
-            margin-bottom: 5px;
-        }
-
-        .company-logo {
-            width: 50px;
-            height: 50px;
-            object-fit: contain;
-            flex-shrink: 0;
-        }
-
-        input {
-            padding: 14px;
-            width: 100%;
-            max-width: 350px;
-            font-size: 16px;
-            border: 2px solid #007bff;
-            border-radius: 10px;
-            outline: none;
-        }
-
-        button {
-            padding: 12px 20px;
-            font-size: 16px;
-            background-color: #007bff;
-            color: white;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            margin: 6px 3px;
-        }
-
-        button:hover {
-            background-color: #0056b3;
-        }
-
-        #companyResult {
-            margin-top: 30px;
-            background-color: white;
-            padding: 25px;
-            border-radius: 20px;
-            width: 100%;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-            border: 2px solid #007bff;
-            text-align: left;
-            overflow-wrap: anywhere;
-        }
-
-        #companyResult h2 {
-            text-align: center;
-            color: #007bff;
-        }
-
-        #companyResult p {
-            font-size: 16px;
-            margin: 12px 0;
-            line-height: 1.5;
-        }
-
-        .metrics {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
-            margin-top: 20px;
-        }
-
-        .metric {
-            background-color: #f3f6fa;
-            padding: 15px;
-            border-radius: 12px;
-            min-width: 0;
-        }.metric strong {
-            display: block;
-            font-size: 13px;
-            color: #555;
-            margin-bottom: 8px;
-        }
-
-        .metric span {
-            display: block;
-            font-size: 17px;
-            font-weight: bold;
-            overflow-wrap: anywhere;
-        }
-
-        .source-note {
-            font-size: 13px !important;
-            color: #555;
-            margin-top: 22px !important;
-        }
-
-        footer {
-            text-align: center;
-            padding: 25px 10px;
-            color: #555;
-        }
-
-        @media (max-width: 600px) {
-            body {
-                padding: 12px;
-            }
-
-            nav {
-                padding: 15px;
-            }
-
-            .nav-links a {
-                margin-left: 8px;
-            }
-
-            h1 {
-                font-size: 30px;
-            }
-
-            .metrics {
-                grid-template-columns: 1fr;
-            }
-
-            #companyResult {
-                padding: 15px;
-            }
-        }
-        /* DIVE company results layout fix */
-
-#companyResult {
-    width: 100%;
-    max-width: 850px;
-    margin: 30px auto;
-    padding: 25px;
+* {
     box-sizing: border-box;
 }
 
-#companyResult .company-card {
-    width: 100%;
-    max-width: 100%;
-    margin: 20px 0;
-    padding: 22px;
-    box-sizing: border-box;
+html {
+    scroll-behavior: smooth;
 }
 
-#companyResult .company-heading {
+body {
+    margin: 0;
+    padding: 25px 30px 25px 285px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* LEFT SIDEBAR */
+
+#dive-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 255px;
+    padding: 30px 18px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+    z-index: 1000;
+    margin: 0;
+    border-radius: 0;
+}
+
+.logo {
+    color: white;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    padding: 5px 12px;
+}
+
+.logo span {
+    display: block;
+    color: var(--green-light);
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+}
+
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.nav-links a {
     display: flex;
     align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
+    gap: 13px;
+    padding: 13px 15px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 9px;
+    transition: 0.2s;
 }
 
-/* COMPANY RESEARCH RESULT BOX */
+.nav-links a span {
+    font-size: 20px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: rgba(16, 185, 129, 0.13);
+    color: var(--green-light);
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 15px 12px;
+    color: var(--muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+}
+
+/* HEADER */
+
+header {
+    max-width: 1200px;
+    margin: 20px auto 45px;
+    padding: 35px 25px;
+    background: linear-gradient(135deg, #12233D, #0B1730);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 38px;
+    line-height: 1.2;
+    margin: 0 0 12px;
+}
+
+header p {
+    color: var(--muted);
+}
+
+/* PAGE SECTIONS */
+
+section {
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+#companies,
+#research {
+    text-align: center;
+}
+
+h2 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+h3 {
+    color: var(--green-light);
+}
+
+/* COMPANY CARDS */
+
+.company-list {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.company-card {
+    background: var(--card);
+    color: var(--text);
+    padding: 23px;
+    width: 100%;
+    max-width: 300px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    text-align: left;
+    margin: 12px auto;
+    overflow-wrap: anywhere;
+}
+
+.company-card h3 {
+    color: var(--green-light);
+    margin-top: 0;
+}
+
+.company-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.company-logo {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* INPUTS AND BUTTONS */
+
+input,
+textarea,
+select {
+    padding: 13px 15px;
+    width: 100%;
+    max-width: 350px;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--green);
+}
+
+button {
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    background: var(--green);
+    color: #04150F;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    margin: 6px 3px;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: var(--green-light);
+    transform: translateY(-1px);
+}
+
+/* COMPANY RESEARCH RESULTS */
+
 #companyResult {
     width: 100%;
     max-width: 900px;
     margin: 30px auto;
     padding: 24px;
     box-sizing: border-box;
-    background: white;
-    border: 2px solid #007bff;
+    background: var(--card);
+    border: 1px solid var(--border);
     border-radius: 18px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
     text-align: left;
+    overflow-wrap: anywhere;
+}#companyResult h2,
+#companyResult .company-heading h3 {
+    color: var(--green-light);
 }
 
-/* COMPANY CARD */
 #companyResult .company-card {
     width: 100%;
     max-width: 100%;
     margin: 0 auto;
     padding: 20px;
-    box-sizing: border-box;
-    background: #ffffff;
+    background: var(--card);
     border: none;
-    border-radius: 12px;
 }
 
-/* COMPANY NAME, LOGO AND DETAILS */
 #companyResult .company-heading {
     display: flex;
     align-items: center;
     gap: 15px;
     margin-bottom: 20px;
     padding-bottom: 15px;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--border);
 }
 
 #companyResult .company-logo {
     width: 65px;
     height: 65px;
     object-fit: contain;
-    flex-shrink: 0;
 }
 
 #companyResult .company-heading h3 {
-    margin: 0 0 8px;
-    color: #007bff;
     font-size: 23px;
     overflow-wrap: anywhere;
 }
 
-#companyResult .company-heading p {
-    margin: 5px 0;
-    font-size: 14px;
-}
+/* FINANCIAL METRICS */
 
-/* TWO-COLUMN FINANCIAL INFORMATION */
-#companyResult .metrics {
+.metrics {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
-    width: 100%;
-    align-items: stretch;
+    margin-top: 20px;
 }
 
-#companyResult .metric {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    width: 100%;
+.metric {
     min-width: 0;
-    min-height: 85px;
-    padding: 14px;
-    margin: 0;
-    box-sizing: border-box;
-    background: #f3f8fc;
-    border: 1px solid #d5e5f2;
-    border-radius: 10px;
+    padding: 15px;
+    background: #192E4B;
+    border: 1px solid var(--border);
+    border-radius: 11px;
     overflow-wrap: anywhere;
 }
 
+.metric strong,
 #companyResult .metric strong {
     display: block;
     margin-bottom: 8px;
+    color: var(--muted);
     font-size: 13px;
 }
 
+.metric span,
 #companyResult .metric span {
     display: block;
-    font-size: 16px;
-    font-weight: bold;
-    overflow-wrap: anywhere;
-}
-
-#companyResult .metric {
-    min-width: 0;
-    padding: 14px;
-    box-sizing: border-box;
-    background: #f3f6fa;
-    border: 1px solid #e1e8f0;
-    border-radius: 10px;
-    overflow-wrap: anywhere;
-}
-
-#companyResult .metric strong {
-    display: block;
-    margin-bottom: 8px;
-    color: #555555;
-    font-size: 14px;
-    line-height: 1.4;
-}
-
-#companyResult .metric span {
-    display: block;
-    color: #111827;
+    color: var(--text);
     font-size: 17px;
     font-weight: bold;
-    line-height: 1.5;
     overflow-wrap: anywhere;
 }
 
-/* LAST UPDATED */
-#companyResult .company-card > p {
-    margin-top: 18px;
-    padding-top: 12px;
-    border-top: 1px solid #e5e7eb;
+.source-note {
+    color: var(--muted);
     font-size: 13px;
-    line-height: 1.6;
-    overflow-wrap: anywhere;
 }
 
-/* SMALL SCREENS */
-@media (max-width: 550px) {
-    #companyResult {
+/* COMPARISON */
+
+#comparisonContainer {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 25px;
+    background: var(--card) !important;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: var(--card);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.comparison-table th,
+.comparison-table td {
+    padding: 13px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+}
+
+.comparison-table th {
+    background: #192E4B;
+    color: var(--green-light);
+}
+
+.insight-box {
+    background: #192E4B;
+    color: var(--text);
+    padding: 18px;
+    border-left: 4px solid var(--green);
+    border-radius: 9px;
+}
+
+/* MEMBER DASHBOARD */
+
+#dive-dashboard {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 25px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.dashboard-card {
+    background: #192E4B;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 12px 0;
+}
+
+/* ACCOUNT POPUP */
+
+#dive-account-modal {
+    backdrop-filter: blur(5px);
+}
+
+#dive-account-modal > div {
+    background: var(--card) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border);
+}
+
+#dive-account-modal h2,
+#dive-account-modal h3 {
+    color: var(--text);
+}
+
+/* FOOTER */
+
+footer {
+    max-width: 1200px;
+    margin: 50px auto 0;
+    padding: 30px 15px;
+    color: var(--muted);
+    text-align: center;
+    border-top: 1px solid var(--border);
+}
+
+footer a {
+    color: var(--green-light);
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 700px) {
+    body {
         padding: 12px;
     }
 
-    #companyResult .company-card {
-        padding: 8px;
+    #dive-sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 15px;
+        gap: 12px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        border-radius: 12px;
     }
 
-    #companyResult .metrics {
+    .nav-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .nav-links a {
+        padding: 9px;
+        font-size: 12px;
+        gap: 5px;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    header {
+        margin: 20px auto;
+        padding: 25px 15px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    section {
+        margin: 25px auto;
+    }
+
+    #companyResult,
+    #comparisonContainer,
+    #dive-dashboard {
+        padding: 14px;
+    }
+
+    .metrics {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
     }
 
-    #companyResult .metric {
+    .metric {
         padding: 10px;
     }
 
-    #companyResult .metric span {
+    .metric span {
         font-size: 14px;
+    }.comparison-table th,
+    .comparison-table td {
+        padding: 9px;
+        font-size: 12px;
     }
 }
-.comparison-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 15px;
-  background-color: #ffffff;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+/* DIVE PROFESSIONAL HOMEPAGE HERO */
+
+.hero-section {
+    max-width: 1200px;
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 55px 30px;
+    margin: 25px auto 50px;
+    background:
+        radial-gradient(ellipse at 50% 100%, rgba(16,185,129,0.17), transparent 65%),
+        linear-gradient(135deg, #12233D, #071329);
+    border: 1px solid #263B54;
+    border-radius: 20px;
 }
 
-.comparison-table th, .comparison-table td {
-  padding: 12px 16px;
-  text-align: left;
-  border-bottom: 1px solid #eeeeee;
+.hero-content {
+    max-width: 760px;
 }
 
-.comparison-table th {
-  background-color: #f8f9fa;
-  font-weight: 600;
+.hero-label {
+    display: inline-block;
+    color: #34D399;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
 }
 
-.insight-box {
-  background-color: #f4f6f8;
-  padding: 16px;
-  border-left: 4px solid #007bff;
-  border-radius: 4px;
+.hero-section h1 {
+    color: #F8FAFC;
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.15;
+    margin: 0 0 18px;
 }
-    </style>
+
+.hero-section p {
+    color: #94A3B8;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.hero-actions {
+    margin-top: 25px;
+}
+
+.secondary-button {
+    background: transparent;
+    color: #34D399;
+    border: 1px solid #10B981;
+}
+
+.secondary-button:hover {
+    background: rgba(16,185,129,0.12);
+}
+
+@media (max-width: 700px) {
+    .hero-section {
+        min-height: 280px;
+        padding: 35px 18px;
+    }
+
+    .hero-section h1 {
+        font-size: 32px;
+    }
+}
+/* DIVE PROFESSIONAL COMPANY CARDS */
+
+.companies-section {
+    max-width: 1200px;
+    margin: 45px auto;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    color: var(--text);
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+.company-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.company-card {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 25px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.company-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--green);
+}
+
+.company-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.company-category {
+    color: var(--green-light);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.company-symbol {
+    color: var(--muted);
+    background: var(--sidebar);
+    padding: 7px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+.company-card h3 {
+    color: var(--text);
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.company-card p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.company-card button,
+.see-all-companies button {
+    background: var(--green);
+    color: #071329;
+    font-weight: 700;
+    margin-top: 15px;
+}
+
+.company-card button:hover,
+.see-all-companies button:hover {
+    background: var(--green-light);
+}
+
+.see-all-companies {
+    text-align: center;
+    margin-top: 30px;
+}
+
+@media (max-width: 700px) {
+    .company-list {
+        grid-template-columns: 1fr;
+    }
+
+    .company-card {
+        padding: 20px;
+    }
+}
+</style>
+</head>
 </head>
 
 <body>
 
-    <nav>
-        <div class="logo">DIVE</div>
+    <nav id="dive-sidebar">
+    <div class="logo">
+        DIVE
+        <span>Nigerian Stock Research</span>
+    </div>
 
-       <div class="nav-links">
-  <a href="#">Home</a>
-  <a href="#companies">Companies</a>
-  <a href="#research">Research</a>
-  <a href="#comparisonContainer" id="navCompare">Compare</a>
-</div>
-         <!-- DIVE Comparison Container -->
+    <div class="nav-links">
+        <a href="#" class="active">
+            <span>⌂</span> Home
+        </a>
+
+        <a href="#companies">
+            <span>▦</span> Companies
+        </a>
+
+        <a href="#research">
+            <span>◈</span> Research
+        </a>
+
+        <a href="#comparisonContainer" id="navCompare">
+            <span>⇄</span> Compare
+        </a>
+    </div>
+
+    <div class="sidebar-footer">
+        <p>Discover. Understand. Invest.</p>
+    </div>
+</nav>
+       
+      <!-- DIVE Comparison Container -->
 <div id="comparisonContainer" style="display: none; margin-top: 30px; padding: 20px; background: #ffffff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
   <h2>DIVE Comparison</h2>
   <p>Select or type two companies to compare live metrics side-by-side.</p>
@@ -525,21 +783,33 @@
     </p>
   </div>
 </div>
+
+   <header class="hero-section">
+    <div class="hero-content">
+        <span class="hero-label">NIGERIAN STOCK MARKET RESEARCH</span>
+
+        <h1>Understand the Market.<br>
+            Discover Opportunities.</h1>
+
+        <p>
+            Research Nigerian companies, compare market performance
+            and make more informed investment decisions.
+        </p>
+
+        <div id="dive-account-buttons" class="hero-actions">
+            <button type="button" id="show-signup">
+                Create Free Account
+            </button>
+
+            <button type="button" id="show-login" class="secondary-button">
+                Log In
+            </button>
         </div>
-    </nav>
 
-    <header>
-    <h1>Welcome to DIVE</h1>
-    <p>Discover companies. Understand businesses. Make informed decisions.</p>
-
-    <div id="dive-account-buttons">
-        <button type="button" id="show-signup">Create Account</button>
-        <button type="button" id="show-login">Log In</button>
+        <div id="dive-logged-in-bar" hidden>
+            <span id="dive-user-greeting"></span>
+        </div>
     </div>
-   <div id="dive-logged-in-bar" hidden>
-    <span id="dive-user-greeting"></span>
-</div>
-</div>
 </header>
 
 <!-- DIVE MEMBER DASHBOARD -->
@@ -565,52 +835,73 @@
 
 </section>
 
-<section id="companies">
-        <h2>Companies</h2>
-        <p>Search and research listed companies on DIVE.</p>
+<section id="companies" class="companies-section">
 
-        <div class="company-list">
+    <div class="section-heading">
+        <span class="hero-label">MARKET DISCOVERY</span>
+        <h2>Explore Nigerian Companies</h2>
+        <p>Discover businesses and explore their market information.</p>
+    </div>
 
-            <div class="company-card">
-                <h3>MTN Nigeria</h3>
-                <p><strong>Ticker:</strong> MTNN</p>
-                <p>Telecommunications</p>
-                <button type="button" id="mtnBtn">View Company</button>
+    <div class="company-list">
+
+        <div class="company-card">
+            <div class="company-card-top">
+                <span class="company-category">TELECOMMUNICATIONS</span>
+                <span class="company-symbol">MTNN</span>
             </div>
 
-            <div class="company-card">
-                <h3>BUA Foods</h3>
-                <p><strong>Ticker:</strong> BUAFOODS</p>
-                <p>Food Manufacturing</p>
-                <button type="button" id="buaBtn">View Company</button>
-            </div>
-            <div class="see-all-companies">
-    <button type="button" id="seeAllCompaniesBtn">
-        See All Nigerian Stock Companies
-    </button>
-</div>
-<div id="allCompaniesSection" style="display: none; margin-top: 25px;">
-    <h2>All Nigerian Stock Companies</h2>
-    <p>Discover and search companies listed on the Nigerian stock market.</p>
+            <h3>MTN Nigeria</h3>
+            <p>Explore company information and market performance.</p>
 
-    <input
-        type="text"
-        id="companyDirectorySearch"
-        placeholder="Search company name or ticker..."
-        style="width: 100%; padding: 12px; margin-bottom: 15px;"
-    >
-
-    <p id="companyDirectoryStatus">Loading companies...</p>
-
-    <div id="companyDirectoryList"></div>
-</div>
-
+            <button type="button" id="mtnBtn">View Company</button>
         </div>
-    </section>
 
-    <section id="research">
+        <div class="company-card">
+            <div class="company-card-top">
+                <span class="company-category">FOOD MANUFACTURING</span>
+                <span class="company-symbol">BUAFOODS</span>
+            </div>
+
+            <h3>BUA Foods</h3>
+            <p>Explore company information and market performance.</p>
+
+            <button type="button" id="buaBtn">View Company</button>
+        </div>
+
+    </div>
+
+    <div class="see-all-companies">
+        <button type="button" id="seeAllCompaniesBtn">
+            Explore All Nigerian Companies →
+        </button>
+    </div>
+
+    <div id="allCompaniesSection" style="display: none; margin-top: 25px;">
+        <h2>All Nigerian Stock Companies</h2>
+        <p>Discover and search companies listed on the Nigerian stock market.</p>
+
+        <input
+            type="text"
+            id="companyDirectorySearch"
+            placeholder="Search company name or ticker..."
+            style="width: 100%; padding: 12px; margin-bottom: 15px;"
+        >
+
+        <p id="companyDirectoryStatus">Loading companies...</p>
+
+        <div id="companyDirectoryList"></div>
+    </div>
+
+</section>
+<section id="research">
+    <div class="section-heading">
+        <span class="hero-label">COMPANY ANALYSIS</span>
         <h2>Research a Company</h2>
+        <p>Search for a Nigerian company to explore its available market information.</p>
+    </div>
 
+    <div style="text-align: center;">
         <input
             type="text"
             id="companyInput"
@@ -618,11 +909,12 @@
         >
 
         <button type="button" id="searchBtn">Search</button>
+    </div>
 
-        <div id="companyResult" aria-live="polite">
-            <p>Search for a company to see its available information.</p>
-        </div>
-    </section>
+    <div id="companyResult" aria-live="polite">
+        <p>Search for a company to see its available information.</p>
+    </div>
+</section>
 
     <footer>
     <p>DIVE — Company Research</p>
@@ -1132,6 +1424,21 @@ selectButton.type = "button";
 selectButton.textContent = "Research this company";
 
 selectButton.addEventListener("click", function() {
+    // Send the selected company to Research
+    const researchInput = document.getElementById("companyInput");
+    const researchButton = document.getElementById("searchBtn");
+
+    if (researchInput && researchButton) {
+        researchInput.value = company.symbol || company.name;
+        researchButton.click();
+
+        document.getElementById("research").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+
+    // Also add the company to the Compare Matrix
     const companyA = document.getElementById("companyASelect");
     const companyB = document.getElementById("companyBSelect");
 
@@ -1141,29 +1448,21 @@ selectButton.addEventListener("click", function() {
     }
 
     if (!companyA.value.trim()) {
-        companyA.value = company.symbol;
-        companyA.focus();
+        companyA.value = company.symbol || company.name;
     } else if (!companyB.value.trim()) {
-        companyB.value = company.symbol;
-        companyB.focus();
+        companyB.value = company.symbol || company.name;
     } else {
         const replaceFirst = confirm(
-            "Both fields are filled. Press OK to replace the first company, or Cancel to replace the second."
+            "Both comparison fields are filled. Press OK to replace the first company, or Cancel to replace the second."
         );
 
         if (replaceFirst) {
-            companyA.value = company.symbol;
-            companyA.focus();
+            companyA.value = company.symbol || company.name;
         } else {
-            companyB.value = company.symbol;
-            companyB.focus();
+            companyB.value = company.symbol || company.name;
         }
     }
-
-    document.getElementById("runComparisonBtn")
-        .scrollIntoView({ behavior: "smooth", block: "center" });
 });
-
         const price = document.createElement("p");
         price.textContent = "Share Price: " +
             (company.price != null ? "₦" + Number(company.price).toLocaleString() : "Not available");
