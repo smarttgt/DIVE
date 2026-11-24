@@ -678,6 +678,55 @@ footer a:hover {
         padding: 20px;
     }
 }
+/* DIVE PORTFOLIO STYLING */
+
+.portfolio-section {
+    max-width: 1200px;
+    margin: 45px auto;
+}
+
+.portfolio-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.portfolio-card,
+.portfolio-holdings {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+}
+
+.portfolio-card h3,
+.portfolio-holdings h3 {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.portfolio-card p {
+    color: var(--green-light);
+    font-size: 24px;
+    font-weight: 700;
+    margin-top: 15px;
+}
+
+.portfolio-holdings {
+    margin-top: 25px;
+}
+
+#portfolioEmptyMessage {
+    color: var(--muted);
+    margin-top: 15px;
+}
+
+@media (max-width: 700px) {
+    .portfolio-summary {
+        grid-template-columns: 1fr;
+    }
+}
 </style>
 </head>
 </head>
@@ -690,15 +739,17 @@ footer a:hover {
         <span>Nigerian Stock Research</span>
     </div>
 
-    <div class="nav-links">
-        <a href="#" class="active">
-            <span>⌂</span> Home
-        </a>
+    <a href="#" class="active">
+    <span>⌂</span> Home
+</a>
 
-        <a href="#companies">
-            <span>▦</span> Companies
-        </a>
+<a href="#portfolio" id="navPortfolio">
+    <span>▤</span> Portfolio
+</a>
 
+<a href="#companies">
+    <span>▦</span> Companies
+</a>
         <a href="#research">
             <span>◈</span> Research
         </a>
@@ -894,6 +945,42 @@ footer a:hover {
     </div>
 
 </section>
+<!-- DIVE PORTFOLIO -->
+<section id="portfolio" class="portfolio-section">
+
+    <div class="section-heading">
+        <span class="hero-label">MY INVESTMENTS</span>
+        <h2>My Portfolio</h2>
+        <p>Track your investments and understand your portfolio performance.</p>
+    </div>
+
+    <div class="portfolio-summary">
+        <div class="portfolio-card">
+            <h3>Total Portfolio Value</h3>
+            <p id="portfolioTotalValue">₦0.00</p>
+        </div>
+
+        <div class="portfolio-card">
+            <h3>Total Amount Invested</h3>
+            <p id="portfolioAmountInvested">₦0.00</p>
+        </div>
+
+        <div class="portfolio-card">
+            <h3>Total Profit / Loss</h3>
+            <p id="portfolioProfitLoss">₦0.00</p>
+        </div>
+    </div>
+
+    <div class="portfolio-holdings">
+        <h3>My Stock Holdings</h3>
+        <p id="portfolioEmptyMessage">
+            You haven't added any stock holdings yet.
+        </p>
+        <div id="portfolioHoldingsList"></div>
+    </div>
+
+</section>
+<!-- END DIVE PORTFOLIO -->
 <section id="research">
     <div class="section-heading">
         <span class="hero-label">COMPANY ANALYSIS</span>
@@ -1184,15 +1271,20 @@ footer a:hover {
             searchCompany("BUAFOODS");
         });
         function renderComparison(companyA, companyB) {
-    const dailyA = Number(companyA.dailyChangePercent ?? companyA.price_change_percent);
-    const dailyB = Number(companyB.dailyChangePercent ?? companyB.price_change_percent);
+   const toNumberOrNull = value =>
+    value !== null && value !== undefined && value !== "" &&
+    Number.isFinite(Number(value))
+        ? Number(value)
+        : null;
 
-    const weekA = Number(companyA.weekChangePercent);
-    const weekB = Number(companyB.weekChangePercent);
+const dailyA = toNumberOrNull(companyA.dailyChangePercent ?? companyA.price_change_percent);
+const dailyB = toNumberOrNull(companyB.dailyChangePercent ?? companyB.price_change_percent);
 
-    const yearA = Number(companyA.yearChangePercent);
-    const yearB = Number(companyB.yearChangePercent);
+const weekA = toNumberOrNull(companyA.weekChangePercent);
+const weekB = toNumberOrNull(companyB.weekChangePercent);
 
+const yearA = toNumberOrNull(companyA.yearChangePercent);
+const yearB = toNumberOrNull(companyB.yearChangePercent);
     // Use the same field names returned by getCompany()
     const priceA = Number(companyA.sharePrice);
     const priceB = Number(companyB.sharePrice);
@@ -1221,15 +1313,14 @@ footer a:hover {
     document.getElementById("company2Name").innerText = nameB;
 
     const displayNumber = value =>
-        Number.isFinite(value)
-            ? value.toLocaleString("en-NG", { maximumFractionDigits: 2 })
-            : "-";
+    Number.isFinite(value)
+        ? value.toLocaleString("en-NG", { maximumFractionDigits: 2 })
+        : "N/A";
 
-    const displayNaira = value =>
-        Number.isFinite(value)
-            ? "₦" + displayNumber(value)
-            : "-";
-
+const displayNaira = value =>
+    Number.isFinite(value)
+        ? "₦" + displayNumber(value)
+        : "N/A";
     document.getElementById("c1Price").innerText = displayNaira(priceA);
     document.getElementById("c2Price").innerText = displayNaira(priceB);
 
@@ -1247,57 +1338,66 @@ footer a:hover {
 
     let insight = "";
 
-    // Daily performance
-    if (valid(dailyA) && valid(dailyB)) {
-        if (dailyA > dailyB) {
-            insight += `DAILY PERFORMANCE: ${nameA} is performing better today, with a change of ${pct(dailyA)} compared with ${pct(dailyB)} for ${nameB}. `;
-        } else if (dailyB > dailyA) {
-            insight += `DAILY PERFORMANCE: ${nameB} is performing better today, with a change of ${pct(dailyB)} compared with ${pct(dailyA)} for ${nameA}. `;
-        } else {
-            insight += `DAILY PERFORMANCE: Both companies have the same daily percentage change of ${pct(dailyA)}. `;
-        }
-    }
+// Performance analysis: prioritise the longest available period
+let performancePeriod = "";
+let performanceA = null;
+let performanceB = null;
 
-    // Weekly performance
-    if (valid(weekA) && valid(weekB)) {
-        if (weekA > weekB) {
-            insight += `7-DAY PERFORMANCE: ${nameA} has performed better over the past 7 days (${pct(weekA)} versus ${pct(weekB)}). `;
-        } else if (weekB > weekA) {
-            insight += `7-DAY PERFORMANCE: ${nameB} has performed better over the past 7 days (${pct(weekB)} versus ${pct(weekA)}). `;
-        } else {
-            insight += `7-DAY PERFORMANCE: Both companies have the same 7-day change of ${pct(weekA)}. `;
-        }
-    }
+if (valid(yearA) && valid(yearB)) {
+    performancePeriod = "52-week";
+    performanceA = yearA;
+    performanceB = yearB;
+} else if (valid(weekA) && valid(weekB)) {
+    performancePeriod = "7-day";
+    performanceA = weekA;
+    performanceB = weekB;
+} else if (valid(dailyA) && valid(dailyB)) {
+    performancePeriod = "daily";
+    performanceA = dailyA;
+    performanceB = dailyB;
+}
 
-    // 52-week performance
-    if (valid(yearA) && valid(yearB)) {
-        if (yearA > yearB) {
-            insight += `52-WEEK PERFORMANCE: ${nameA} has delivered the stronger price performance over the past 52 weeks (${pct(yearA)} versus ${pct(yearB)}). `;
-        } else if (yearB > yearA) {
-            insight += `52-WEEK PERFORMANCE: ${nameB} has delivered the stronger price performance over the past 52 weeks (${pct(yearB)} versus ${pct(yearA)}). `;
-        } else {
-            insight += `52-WEEK PERFORMANCE: Both companies have the same 52-week change of ${pct(yearA)}. `;
-        }
-    }
+let leader = "";
 
-    // Share price comparison
-    if (valid(priceA) && valid(priceB)) {
-        insight += `SHARE PRICE: ${nameA} trades at ${naira(priceA)} per share, while ${nameB} trades at ${naira(priceB)}. A higher share price alone does not mean a company is performing better. `;
+if (performancePeriod) {
+    if (performanceA > performanceB) {
+        leader = nameA;
+        insight += `PERFORMANCE: ${nameA} leads on ${performancePeriod} performance (${pct(performanceA)} vs ${pct(performanceB)}). `;
+    } else if (performanceB > performanceA) {
+        leader = nameB;
+        insight += `PERFORMANCE: ${nameB} leads on ${performancePeriod} performance (${pct(performanceB)} vs ${pct(performanceA)}). `;
+    } else {
+        insight += `PERFORMANCE: Both companies recorded the same ${performancePeriod} change of ${pct(performanceA)}. `;
     }
+}
 
-    // Trading activity
-    if (valid(volumeA) && valid(volumeB)) {
-        insight += `TRADING ACTIVITY: ${nameA} recorded ${volumeA.toLocaleString("en-NG")} shares traded, while ${nameB} recorded ${volumeB.toLocaleString("en-NG")}. Trading volume measures shares traded, not the number of individual buyers. `;
+// Trading activity
+if (valid(volumeA) && valid(volumeB)) {
+    if (volumeA > volumeB) {
+        insight += `MARKET ACTIVITY: ${nameA} recorded higher trading volume (${volumeA.toLocaleString("en-NG")} shares vs ${volumeB.toLocaleString("en-NG")}). `;
+    } else if (volumeB > volumeA) {
+        insight += `MARKET ACTIVITY: ${nameB} recorded higher trading volume (${volumeB.toLocaleString("en-NG")} shares vs ${volumeA.toLocaleString("en-NG")}). `;
+    } else {
+        insight += "MARKET ACTIVITY: Both companies recorded equal trading volume. ";
     }
+} else if (valid(volumeA)) {
+    insight += `MARKET ACTIVITY: ${nameA} recorded ${volumeA.toLocaleString("en-NG")} shares traded; ${nameB} volume data is unavailable. `;
+} else if (valid(volumeB)) {
+    insight += `MARKET ACTIVITY: ${nameB} recorded ${volumeB.toLocaleString("en-NG")} shares traded; ${nameA} volume data is unavailable. `;
+} else {
+    insight += "MARKET ACTIVITY: Trading volume data is unavailable for both companies. ";
+}
 
-    // 52-week price range
-    if (valid(highA) && valid(lowA) && valid(highB) && valid(lowB)) {
-        insight += `52-WEEK PRICE RANGE: ${nameA} ranged from ${naira(lowA)} to ${naira(highA)}. ${nameB} ranged from ${naira(lowB)} to ${naira(highB)}. These are 52-WEEK ranges, not 52-day ranges. `;
-    }
+// DIVE Verdict
+if (leader) {
+    insight += `DIVE VERDICT: ${leader} currently leads on the available ${performancePeriod} performance figures.`;
+} else {
+    insight += "DIVE VERDICT: Available performance data is insufficient to identify a clear leader.";
+}
 
-    if (!insight) {
-        insight = "DIVE needs valid daily, weekly, or 52-week percentage-change data to compare performance. Check whether the selected companies returned these figures.";
-    }
+if (!valid(volumeA) || !valid(volumeB)) {
+    insight += " Trading activity data is incomplete.";
+}
 document.getElementById("diveInsightText").innerText = insight;
     document.getElementById("comparisonContainer").style.display = "block";
 }
