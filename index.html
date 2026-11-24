@@ -739,18 +739,20 @@ footer a:hover {
         <span>Nigerian Stock Research</span>
     </div>
 
-    <a href="#" class="active">
-    <span>⌂</span> Home
-</a>
+    <div class="nav-links">
+        <a href="#" id="navHome" class="active">
+            <span>⌂</span> Home
+        </a>
 
-<a href="#portfolio" id="navPortfolio">
-    <span>▤</span> Portfolio
-</a>
+        <a href="#portfolio" id="navPortfolio">
+            <span>▤</span> Portfolio
+        </a>
 
-<a href="#companies">
-    <span>▦</span> Companies
-</a>
-        <a href="#research">
+        <a href="#companies" id="navCompanies">
+            <span>▦</span> Companies
+        </a>
+
+        <a href="#research" id="navResearch">
             <span>◈</span> Research
         </a>
 
@@ -764,7 +766,10 @@ footer a:hover {
     </div>
 </nav>
        
-      <!-- DIVE Comparison Container -->
+     <!-- DIVE COMPARE SCREEN -->
+<div id="compareScreen" class="app-screen" hidden>
+
+<!-- DIVE Comparison Container -->
 <div id="comparisonContainer" style="display: none; margin-top: 30px; padding: 20px; background: #ffffff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
   <h2>DIVE Comparison</h2>
   <p>Select or type two companies to compare live metrics side-by-side.</p>
@@ -834,6 +839,8 @@ footer a:hover {
     </p>
   </div>
 </div>
+</div>
+<!-- END DIVE COMPARE SCREEN -->
 
    <header class="hero-section">
     <div class="hero-content">
@@ -946,6 +953,7 @@ footer a:hover {
 
 </section>
 <!-- DIVE PORTFOLIO -->
+ <div id="portfolioScreen" class="app-screen" hidden></div>
 <section id="portfolio" class="portfolio-section">
 
     <div class="section-heading">
@@ -1002,6 +1010,8 @@ footer a:hover {
         <p>Search for a company to see its available information.</p>
     </div>
 </section>
+</div>
+<!-- END DIVE PORTFOLIO SCREEN -->
 
     <footer>
     <p>DIVE — Company Research</p>

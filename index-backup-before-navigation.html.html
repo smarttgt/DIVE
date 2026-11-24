@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C13DNJ6BT5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-C13DNJ6BT5');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="qZh0-KR6pqagnI8YvBGdswfmuWFIuFODqzn_bljti8g" />
+
+    <title>DIVE | Company Research</title>
+</style>
+    <style>
+/* DIVE — GLOBAL DESIGN SYSTEM */
+
+:root {
+    --bg: #071329;
+    --sidebar: #0B1730;
+    --card: #12233D;
+    --card-hover: #192E4B;
+    --border: #263B54;
+    --green: #10B981;
+    --green-light: #34D399;
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 25px 30px 25px 285px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* LEFT SIDEBAR */
+
+#dive-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 255px;
+    padding: 30px 18px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+    z-index: 1000;
+    margin: 0;
+    border-radius: 0;
+}
+
+.logo {
+    color: white;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    padding: 5px 12px;
+}
+
+.logo span {
+    display: block;
+    color: var(--green-light);
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+}
+
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.nav-links a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 15px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 9px;
+    transition: 0.2s;
+}
+
+.nav-links a span {
+    font-size: 20px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: rgba(16, 185, 129, 0.13);
+    color: var(--green-light);
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 15px 12px;
+    color: var(--muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+}
+
+/* HEADER */
+
+header {
+    max-width: 1200px;
+    margin: 20px auto 45px;
+    padding: 35px 25px;
+    background: linear-gradient(135deg, #12233D, #0B1730);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 38px;
+    line-height: 1.2;
+    margin: 0 0 12px;
+}
+
+header p {
+    color: var(--muted);
+}
+
+/* PAGE SECTIONS */
+
+section {
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+#companies,
+#research {
+    text-align: center;
+}
+
+h2 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+h3 {
+    color: var(--green-light);
+}
+
+/* COMPANY CARDS */
+
+.company-list {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.company-card {
+    background: var(--card);
+    color: var(--text);
+    padding: 23px;
+    width: 100%;
+    max-width: 300px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    text-align: left;
+    margin: 12px auto;
+    overflow-wrap: anywhere;
+}
+
+.company-card h3 {
+    color: var(--green-light);
+    margin-top: 0;
+}
+
+.company-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.company-logo {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* INPUTS AND BUTTONS */
+
+input,
+textarea,
+select {
+    padding: 13px 15px;
+    width: 100%;
+    max-width: 350px;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--green);
+}
+
+button {
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    background: var(--green);
+    color: #04150F;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    margin: 6px 3px;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: var(--green-light);
+    transform: translateY(-1px);
+}
+
+/* COMPANY RESEARCH RESULTS */
+
+#companyResult {
+    width: 100%;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 24px;
+    box-sizing: border-box;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    text-align: left;
+    overflow-wrap: anywhere;
+}#companyResult h2,
+#companyResult .company-heading h3 {
+    color: var(--green-light);
+}
+
+#companyResult .company-card {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+    background: var(--card);
+    border: none;
+}
+
+#companyResult .company-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+#companyResult .company-logo {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+#companyResult .company-heading h3 {
+    font-size: 23px;
+    overflow-wrap: anywhere;
+}
+
+/* FINANCIAL METRICS */
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.metric {
+    min-width: 0;
+    padding: 15px;
+    background: #192E4B;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    overflow-wrap: anywhere;
+}
+
+.metric strong,
+#companyResult .metric strong {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.metric span,
+#companyResult .metric span {
+    display: block;
+    color: var(--text);
+    font-size: 17px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.source-note {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* COMPARISON */
+
+#comparisonContainer {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 25px;
+    background: var(--card) !important;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: var(--card);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.comparison-table th,
+.comparison-table td {
+    padding: 13px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+}
+
+.comparison-table th {
+    background: #192E4B;
+    color: var(--green-light);
+}
+
+.insight-box {
+    background: #192E4B;
+    color: var(--text);
+    padding: 18px;
+    border-left: 4px solid var(--green);
+    border-radius: 9px;
+}
+
+/* MEMBER DASHBOARD */
+
+#dive-dashboard {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 25px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.dashboard-card {
+    background: #192E4B;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 12px 0;
+}
+
+/* ACCOUNT POPUP */
+
+#dive-account-modal {
+    backdrop-filter: blur(5px);
+}
+
+#dive-account-modal > div {
+    background: var(--card) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border);
+}
+
+#dive-account-modal h2,
+#dive-account-modal h3 {
+    color: var(--text);
+}
+
+/* FOOTER */
+
+footer {
+    max-width: 1200px;
+    margin: 50px auto 0;
+    padding: 30px 15px;
+    color: var(--muted);
+    text-align: center;
+    border-top: 1px solid var(--border);
+}
+
+footer a {
+    color: var(--green-light);
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 700px) {
+    body {
+        padding: 12px;
+    }
+
+    #dive-sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 15px;
+        gap: 12px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        border-radius: 12px;
+    }
+
+    .nav-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .nav-links a {
+        padding: 9px;
+        font-size: 12px;
+        gap: 5px;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    header {
+        margin: 20px auto;
+        padding: 25px 15px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    section {
+        margin: 25px auto;
+    }
+
+    #companyResult,
+    #comparisonContainer,
+    #dive-dashboard {
+        padding: 14px;
+    }
+
+    .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .metric {
+        padding: 10px;
+    }
+
+    .metric span {
+        font-size: 14px;
+    }.comparison-table th,
+    .comparison-table td {
+        padding: 9px;
+        font-size: 12px;
+    }
+}
+/* DIVE PROFESSIONAL HOMEPAGE HERO */
+
+.hero-section {
+    max-width: 1200px;
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 55px 30px;
+    margin: 25px auto 50px;
+    background:
+        radial-gradient(ellipse at 50% 100%, rgba(16,185,129,0.17), transparent 65%),
+        linear-gradient(135deg, #12233D, #071329);
+    border: 1px solid #263B54;
+    border-radius: 20px;
+}
+
+.hero-content {
+    max-width: 760px;
+}
+
+.hero-label {
+    display: inline-block;
+    color: #34D399;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.hero-section h1 {
+    color: #F8FAFC;
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.15;
+    margin: 0 0 18px;
+}
+
+.hero-section p {
+    color: #94A3B8;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.hero-actions {
+    margin-top: 25px;
+}
+
+.secondary-button {
+    background: transparent;
+    color: #34D399;
+    border: 1px solid #10B981;
+}
+
+.secondary-button:hover {
+    background: rgba(16,185,129,0.12);
+}
+
+@media (max-width: 700px) {
+    .hero-section {
+        min-height: 280px;
+        padding: 35px 18px;
+    }
+
+    .hero-section h1 {
+        font-size: 32px;
+    }
+}
+/* DIVE PROFESSIONAL COMPANY CARDS */
+
+.companies-section {
+    max-width: 1200px;
+    margin: 45px auto;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    color: var(--text);
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+.company-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.company-card {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 25px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.company-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--green);
+}
+
+.company-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.company-category {
+    color: var(--green-light);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.company-symbol {
+    color: var(--muted);
+    background: var(--sidebar);
+    padding: 7px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+.company-card h3 {
+    color: var(--text);
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.company-card p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.company-card button,
+.see-all-companies button {
+    background: var(--green);
+    color: #071329;
+    font-weight: 700;
+    margin-top: 15px;
+}
+
+.company-card button:hover,
+.see-all-companies button:hover {
+    background: var(--green-light);
+}
+
+.see-all-companies {
+    text-align: center;
+    margin-top: 30px;
+}
+
+@media (max-width: 700px) {
+    .company-list {
+        grid-template-columns: 1fr;
+    }
+
+    .company-card {
+        padding: 20px;
+    }
+}
+/* DIVE PORTFOLIO STYLING */
+
+.portfolio-section {
+    max-width: 1200px;
+    margin: 45px auto;
+}
+
+.portfolio-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.portfolio-card,
+.portfolio-holdings {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+}
+
+.portfolio-card h3,
+.portfolio-holdings h3 {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.portfolio-card p {
+    color: var(--green-light);
+    font-size: 24px;
+    font-weight: 700;
+    margin-top: 15px;
+}
+
+.portfolio-holdings {
+    margin-top: 25px;
+}
+
+#portfolioEmptyMessage {
+    color: var(--muted);
+    margin-top: 15px;
+}
+
+@media (max-width: 700px) {
+    .portfolio-summary {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+</head>
+
+<body>
+
+    <nav id="dive-sidebar">
+    <div class="logo">
+        DIVE
+        <span>Nigerian Stock Research</span>
+    </div>
+
+    <a href="#" class="active">
+    <span>⌂</span> Home
+</a>
+
+<a href="#portfolio" id="navPortfolio">
+    <span>▤</span> Portfolio
+</a>
+
+<a href="#companies">
+    <span>▦</span> Companies
+</a>
+        <a href="#research">
+            <span>◈</span> Research
+        </a>
+
+        <a href="#comparisonContainer" id="navCompare">
+            <span>⇄</span> Compare
+        </a>
+    </div>
+
+    <div class="sidebar-footer">
+        <p>Discover. Understand. Invest.</p>
+    </div>
+</nav>
+       
+      <!-- DIVE Comparison Container -->
+<div id="comparisonContainer" style="display: none; margin-top: 30px; padding: 20px; background: #ffffff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+  <h2>DIVE Comparison</h2>
+  <p>Select or type two companies to compare live metrics side-by-side.</p>
+  
+  <!-- Interactive Selector Form -->
+  <div style="display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; align-items: center;">
+    <div>
+      <label for="companyASelect" style="font-weight: 600; display: block; margin-bottom: 5px;">First Company:</label>
+      <input type="text" id="companyASelect" placeholder="e.g. MTNN or BUAFOODS" style="padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px; width: 200px;">
+    </div>
+    
+    <div style="font-weight: bold; align-self: flex-end; padding-bottom: 10px;">VS</div>
+    
+    <div>
+      <label for="companyBSelect" style="font-weight: 600; display: block; margin-bottom: 5px;">Second Company:</label>
+      <input type="text" id="companyBSelect" placeholder="e.g. NESTLE or GUINNESS" style="padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px; width: 200px;">
+    </div>
+    
+    <button id="runComparisonBtn" style="align-self: flex-end; padding: 9px 18px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 600;">
+      Compare Live Data
+    </button>
+  </div>
+
+  <!-- Dynamic Comparison Table -->
+  <table class="comparison-table">
+    <thead>
+      <tr>
+        <th>Metric</th>
+        <th id="company1Name">Select Company 1</th>
+        <th id="company2Name">Select Company 2</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Share Price</td>
+        <td id="c1Price">-</td>
+        <td id="c2Price">-</td>
+      </tr>
+      <tr>
+        <td>Market Cap</td>
+        <td id="c1Cap">-</td>
+        <td id="c2Cap">-</td>
+      </tr>
+      <tr>
+        <td>52W High</td>
+        <td id="c1High">-</td>
+        <td id="c2High">-</td>
+      </tr>
+      <tr>
+        <td>52W Low</td>
+        <td id="c1Low">-</td>
+        <td id="c2Low">-</td>
+      </tr>
+      <tr>
+        <td>Volume</td>
+        <td id="c1Vol">-</td>
+        <td id="c2Vol">-</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- DIVE Insight Section -->
+  <div class="insight-box" style="margin-top: 20px;">
+    <h3>DIVE Insight</h3>
+    <p id="diveInsightText">
+      Enter two ticker symbols above and click "Compare Live Data" to generate live insights.
+    </p>
+  </div>
+</div>
+
+   <header class="hero-section">
+    <div class="hero-content">
+        <span class="hero-label">NIGERIAN STOCK MARKET RESEARCH</span>
+
+        <h1>Understand the Market.<br>
+            Discover Opportunities.</h1>
+
+        <p>
+            Research Nigerian companies, compare market performance
+            and make more informed investment decisions.
+        </p>
+
+        <div id="dive-account-buttons" class="hero-actions">
+            <button type="button" id="show-signup">
+                Create Free Account
+            </button>
+
+            <button type="button" id="show-login" class="secondary-button">
+                Log In
+            </button>
+        </div>
+
+        <div id="dive-logged-in-bar" hidden>
+            <span id="dive-user-greeting"></span>
+        </div>
+    </div>
+</header>
+
+<!-- DIVE MEMBER DASHBOARD -->
+<section id="dive-dashboard" hidden>
+    <h2>My DIVE Dashboard</h2>
+
+    <p id="dashboard-welcome"></p>
+
+    <div class="dashboard-card">
+        <h3>My Profile</h3>
+        <p>Manage your DIVE account.</p>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>My Portfolio</h3>
+        <p>View your investment portfolio.</p>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>My Membership</h3>
+        <p id="dashboard-membership">Free Membership</p>
+    </div>
+
+</section>
+
+<section id="companies" class="companies-section">
+
+    <div class="section-heading">
+        <span class="hero-label">MARKET DISCOVERY</span>
+        <h2>Explore Nigerian Companies</h2>
+        <p>Discover businesses and explore their market information.</p>
+    </div>
+
+    <div class="company-list">
+
+        <div class="company-card">
+            <div class="company-card-top">
+                <span class="company-category">TELECOMMUNICATIONS</span>
+                <span class="company-symbol">MTNN</span>
+            </div>
+
+            <h3>MTN Nigeria</h3>
+            <p>Explore company information and market performance.</p>
+
+            <button type="button" id="mtnBtn">View Company</button>
+        </div>
+
+        <div class="company-card">
+            <div class="company-card-top">
+                <span class="company-category">FOOD MANUFACTURING</span>
+                <span class="company-symbol">BUAFOODS</span>
+            </div>
+
+            <h3>BUA Foods</h3>
+            <p>Explore company information and market performance.</p>
+
+            <button type="button" id="buaBtn">View Company</button>
+        </div>
+
+    </div>
+
+    <div class="see-all-companies">
+        <button type="button" id="seeAllCompaniesBtn">
+            Explore All Nigerian Companies →
+        </button>
+    </div>
+
+    <div id="allCompaniesSection" style="display: none; margin-top: 25px;">
+        <h2>All Nigerian Stock Companies</h2>
+        <p>Discover and search companies listed on the Nigerian stock market.</p>
+
+        <input
+            type="text"
+            id="companyDirectorySearch"
+            placeholder="Search company name or ticker..."
+            style="width: 100%; padding: 12px; margin-bottom: 15px;"
+        >
+
+        <p id="companyDirectoryStatus">Loading companies...</p>
+
+        <div id="companyDirectoryList"></div>
+    </div>
+
+</section>
+<!-- DIVE PORTFOLIO -->
+<section id="portfolio" class="portfolio-section">
+
+    <div class="section-heading">
+        <span class="hero-label">MY INVESTMENTS</span>
+        <h2>My Portfolio</h2>
+        <p>Track your investments and understand your portfolio performance.</p>
+    </div>
+
+    <div class="portfolio-summary">
+        <div class="portfolio-card">
+            <h3>Total Portfolio Value</h3>
+            <p id="portfolioTotalValue">₦0.00</p>
+        </div>
+
+        <div class="portfolio-card">
+            <h3>Total Amount Invested</h3>
+            <p id="portfolioAmountInvested">₦0.00</p>
+        </div>
+
+        <div class="portfolio-card">
+            <h3>Total Profit / Loss</h3>
+            <p id="portfolioProfitLoss">₦0.00</p>
+        </div>
+    </div>
+
+    <div class="portfolio-holdings">
+        <h3>My Stock Holdings</h3>
+        <p id="portfolioEmptyMessage">
+            You haven't added any stock holdings yet.
+        </p>
+        <div id="portfolioHoldingsList"></div>
+    </div>
+
+</section>
+<!-- END DIVE PORTFOLIO -->
+<section id="research">
+    <div class="section-heading">
+        <span class="hero-label">COMPANY ANALYSIS</span>
+        <h2>Research a Company</h2>
+        <p>Search for a Nigerian company to explore its available market information.</p>
+    </div>
+
+    <div style="text-align: center;">
+        <input
+            type="text"
+            id="companyInput"
+            placeholder="Enter company name or ticker..."
+        >
+
+        <button type="button" id="searchBtn">Search</button>
+    </div>
+
+    <div id="companyResult" aria-live="polite">
+        <p>Search for a company to see its available information.</p>
+    </div>
+</section>
+
+    <footer>
+    <p>DIVE — Company Research</p>
+    <p>Market information is provided by NGN Market API.</p>
+    <p>Market prices can change. Always verify information before investing.</p>
+
+    <p>
+        Customer Support:
+        <a href="mailto:pulisicsmartgt@gmail.com">pulisicsmartgt@gmail.com</a>
+    </p>
+
+    <p>
+        <a href="https://whatsapp.com/channel/0029VbE7MmbB4hdNIhD8L03T" target="_blank" rel="noopener">
+            Join our WhatsApp Channel
+        </a>
+    </p>
+    <div id="dive-logout-area" hidden>
+    <button type="button" id="dive-logout-button">
+        Log Out
+    </button>
+</div>
+    <div id="dive-account-modal" hidden
+     style="position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+     z-index: 9999; display: none; align-items: center;
+     justify-content: center; padding: 20px;">
+
+    <div style="background: white; color: black; padding: 25px;
+                border-radius: 12px; width: 100%; max-width: 400px;">
+
+        <button type="button" id="close-account-modal">Close</button>
+
+        <h2>Your DIVE Account</h2>
+
+        <div id="signup-form" hidden>
+            <h3>Create Your Account</h3>
+            <form id="dive-signup-form">
+                <input type="text" id="signup-username"
+                    placeholder="Username" required>
+
+                <input type="email" id="signup-email"
+                    placeholder="Email address" required>
+
+                <input type="password" id="signup-password"
+                    placeholder="Password (minimum 8 characters)"
+                    minlength="8" required>
+
+                <button type="submit">Sign Up</button>
+            </form>
+        </div>
+
+        <div id="login-form" hidden>
+            <h3>Welcome Back</h3>
+            <form id="dive-login-form">
+                <input type="email" id="login-email"
+                    placeholder="Email address" required>
+
+                <input type="password" id="login-password"
+                    placeholder="Password" required>
+
+                <button type="submit">Log In</button>
+            </form>
+        </div>
+
+        <p id="account-message"></p>
+    </div>
+</div>
+</footer>
+    
+    <script>
+        const companyInput = document.getElementById("companyInput");
+        const companyResult = document.getElementById("companyResult");
+        const searchBtn = document.getElementById("searchBtn")
+                
+
+        async function searchCompany(companyName) {
+            const search = companyName.trim();
+
+            if (!search) {
+                companyResult.innerHTML =
+                    "<p>Please enter a company name or ticker.</p>";
+                return;
+            }
+
+            companyInput.value = search;
+
+            companyResult.innerHTML =
+                "<p>Searching for company information...</p>";
+
+
+            try {
+                const response = await fetch(
+                    "https://dive-backend-4l7e.onrender.com/companies?search=" +
+                    encodeURIComponent(search)
+                );
+
+                const result = await response.json();
+
+                console.log("HTTP status:", response.status);
+                console.log("API result:", result);if (!response.ok || !result.success) {
+                    throw new Error(
+                        result.error || "Unable to retrieve company data."
+                    );
+                }
+
+                const companies = result.data?.data;
+
+                if (!companies || companies.length === 0) {
+                    companyResult.innerHTML =
+                        "<p>No matching company found. Try another name or ticker.</p>";
+                    return;
+                }
+
+                companyResult.innerHTML =
+                    "<h2>Company Search Results</h2>" +
+                    (await Promise.all(companies.map(async function (company) {
+                        function money(value) {
+                            if (value == null || value === "") {
+                                return "Not available";
+                            }
+
+                            return "₦" + Number(value).toLocaleString(
+                                "en-NG",
+                                { maximumFractionDigits: 2 }
+                            );
+                        }
+
+                        function number(value) {
+                            if (value == null || value === "") {
+                                return "Not available";
+                            }
+
+                            return Number(value).toLocaleString("en-NG");
+                        }
+
+                        function percent(value) {
+                            if (value == null || value === "") {
+                                return "Not available";
+                            }
+
+                            return Number(value).toFixed(2) + "%";
+                        }
+
+                         const updated= company.last_updated
+                            ? new Date(company.last_updated).toLocaleString()
+                            : "Not available";
+
+                        return `
+                            <div class="company-card">
+
+                                <div class="company-heading">
+                                    ${
+                                        company.logo_url
+                                            ? `<img src="${company.logo_url}" alt="" class="company-logo">`
+                                            : ""
+                                    }
+
+                                    <div>
+                                        <h3>${company.name || "Unknown company"}</h3>
+                                        <p>
+                                            <strong>Ticker:</strong>
+                                            ${company.symbol || "Not available"}
+                                        </p>
+                                        <p>
+                                            <strong>Sector:</strong>
+                                            ${company.sector || "Not available"}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="metrics">
+
+                                    <div class="metric">
+                                        <strong>Share Price</strong>
+                                        <span>${money(company.price)}</span>
+                                    </div>
+
+                                    <div class="metric">
+                                        <strong>Previous Close</strong>
+                                        <span>${money(company.prev_close)}</span>
+                                    </div>
+
+                                    <div class="metric">
+                                        <strong>Daily Change</strong>
+                                        <span>${money(company.price_change)}</span>
+                                    </div>
+
+                                    <div class="metric">
+                                        <strong>Daily Change %</strong>
+                                        <span>${percent(company.price_change_percent)}</span>
+                                    </div>
+
+                                    <div class="metric">
+                                        <strong>Trading Volume</strong>
+                                        <span>${number(company.volume)}</span>
+                                    </div>
+
+                                    <div class="metric">
+                                        <strong>Market Capitalisation</strong>
+                                        <span>${money(company.market_cap)}</span>
+                                    </div>
+
+                                    <div class="metric">
+                                        <strong>Shares Outstanding</strong>
+                                        <span>${number(company.shares_outstanding)}</span>
+                                    </div>
+
+                                    <div class="metric">
+                                        <strong>52-Week High</strong>
+                                        <span>${money(company.high_52wk)}</span>
+                                    </div>
+
+                                    <div class="metric">
+                                        <strong>52-Week Low</strong>
+                                        <span>${money(company.low_52wk)}</span>
+                                    </div>
+
+                                    <div class="metric">
+                                        <strong>7-Day Change</strong>
+                                        <span>${percent(company.change_7d_percent)}</span>
+                                    </div>
+
+                                    <div class="metric">
+                                        <strong>52-Week Change</strong>
+                                        <span>${percent(company.change_52w_percent)}</span>
+                                    </div>
+
+                                </div>
+
+                                <p><strong>Last Updated:</strong> ${updated}</p>
+
+                            </div>
+                        `;
+                    }))).join("") +
+                    "<p class='source-note'>Source: NGN Market API. " +
+                    "Values and update times are supplied by the data provider.</p>";
+
+                companyResult.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+               
+            } catch (error) {
+                console.error("DIVE company search error:", error);
+
+                companyResult.innerHTML =
+                    "<h2>Unable to load company data</h2>" +
+                    "<p>" + error.message + "</p>" +
+                    "<p>Make sure your DIVE backend is running.</p>";
+            }
+        }
+
+        searchBtn.addEventListener("click", function () {
+            searchCompany(companyInput.value);
+        });
+
+        companyInput.addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                searchCompany(companyInput.value);
+            }
+        });
+
+        mtnBtn.addEventListener("click", function () {
+            searchCompany("MTNN");
+        });
+
+        buaBtn.addEventListener("click", function () {
+            searchCompany("BUAFOODS");
+        });
+        function renderComparison(companyA, companyB) {
+   const toNumberOrNull = value =>
+    value !== null && value !== undefined && value !== "" &&
+    Number.isFinite(Number(value))
+        ? Number(value)
+        : null;
+
+const dailyA = toNumberOrNull(companyA.dailyChangePercent ?? companyA.price_change_percent);
+const dailyB = toNumberOrNull(companyB.dailyChangePercent ?? companyB.price_change_percent);
+
+const weekA = toNumberOrNull(companyA.weekChangePercent);
+const weekB = toNumberOrNull(companyB.weekChangePercent);
+
+const yearA = toNumberOrNull(companyA.yearChangePercent);
+const yearB = toNumberOrNull(companyB.yearChangePercent);
+    // Use the same field names returned by getCompany()
+    const priceA = Number(companyA.sharePrice);
+    const priceB = Number(companyB.sharePrice);
+
+    const marketCapA = Number(companyA.marketCap);
+    const marketCapB = Number(companyB.marketCap);
+
+    const volumeA = Number(companyA.volume);
+    const volumeB = Number(companyB.volume);
+
+    const highA = Number(companyA.high52);
+    const highB = Number(companyB.high52);
+
+    const lowA = Number(companyA.low52);
+    const lowB = Number(companyB.low52);
+
+    const valid = value => Number.isFinite(value);
+    const pct = value => `${value > 0 ? "+" : ""}${value.toFixed(2)}%`;
+    const naira = value => "₦" + value.toLocaleString("en-NG", {
+        maximumFractionDigits: 2
+    });
+
+    const nameA = companyA.name || "Company A";
+    const nameB = companyB.name || "Company B";
+    document.getElementById("company1Name").innerText = nameA;
+    document.getElementById("company2Name").innerText = nameB;
+
+    const displayNumber = value =>
+    Number.isFinite(value)
+        ? value.toLocaleString("en-NG", { maximumFractionDigits: 2 })
+        : "N/A";
+
+const displayNaira = value =>
+    Number.isFinite(value)
+        ? "₦" + displayNumber(value)
+        : "N/A";
+    document.getElementById("c1Price").innerText = displayNaira(priceA);
+    document.getElementById("c2Price").innerText = displayNaira(priceB);
+
+    document.getElementById("c1Cap").innerText = displayNaira(marketCapA);
+    document.getElementById("c2Cap").innerText = displayNaira(marketCapB);
+
+    document.getElementById("c1High").innerText = displayNaira(highA);
+    document.getElementById("c2High").innerText = displayNaira(highB);
+
+    document.getElementById("c1Low").innerText = displayNaira(lowA);
+    document.getElementById("c2Low").innerText = displayNaira(lowB);
+
+    document.getElementById("c1Vol").innerText = displayNumber(volumeA);
+    document.getElementById("c2Vol").innerText = displayNumber(volumeB);
+
+    let insight = "";
+
+// Performance analysis: prioritise the longest available period
+let performancePeriod = "";
+let performanceA = null;
+let performanceB = null;
+
+if (valid(yearA) && valid(yearB)) {
+    performancePeriod = "52-week";
+    performanceA = yearA;
+    performanceB = yearB;
+} else if (valid(weekA) && valid(weekB)) {
+    performancePeriod = "7-day";
+    performanceA = weekA;
+    performanceB = weekB;
+} else if (valid(dailyA) && valid(dailyB)) {
+    performancePeriod = "daily";
+    performanceA = dailyA;
+    performanceB = dailyB;
+}
+
+let leader = "";
+
+if (performancePeriod) {
+    if (performanceA > performanceB) {
+        leader = nameA;
+        insight += `PERFORMANCE: ${nameA} leads on ${performancePeriod} performance (${pct(performanceA)} vs ${pct(performanceB)}). `;
+    } else if (performanceB > performanceA) {
+        leader = nameB;
+        insight += `PERFORMANCE: ${nameB} leads on ${performancePeriod} performance (${pct(performanceB)} vs ${pct(performanceA)}). `;
+    } else {
+        insight += `PERFORMANCE: Both companies recorded the same ${performancePeriod} change of ${pct(performanceA)}. `;
+    }
+}
+
+// Trading activity
+if (valid(volumeA) && valid(volumeB)) {
+    if (volumeA > volumeB) {
+        insight += `MARKET ACTIVITY: ${nameA} recorded higher trading volume (${volumeA.toLocaleString("en-NG")} shares vs ${volumeB.toLocaleString("en-NG")}). `;
+    } else if (volumeB > volumeA) {
+        insight += `MARKET ACTIVITY: ${nameB} recorded higher trading volume (${volumeB.toLocaleString("en-NG")} shares vs ${volumeA.toLocaleString("en-NG")}). `;
+    } else {
+        insight += "MARKET ACTIVITY: Both companies recorded equal trading volume. ";
+    }
+} else if (valid(volumeA)) {
+    insight += `MARKET ACTIVITY: ${nameA} recorded ${volumeA.toLocaleString("en-NG")} shares traded; ${nameB} volume data is unavailable. `;
+} else if (valid(volumeB)) {
+    insight += `MARKET ACTIVITY: ${nameB} recorded ${volumeB.toLocaleString("en-NG")} shares traded; ${nameA} volume data is unavailable. `;
+} else {
+    insight += "MARKET ACTIVITY: Trading volume data is unavailable for both companies. ";
+}
+
+// DIVE Verdict
+if (leader) {
+    insight += `DIVE VERDICT: ${leader} currently leads on the available ${performancePeriod} performance figures.`;
+} else {
+    insight += "DIVE VERDICT: Available performance data is insufficient to identify a clear leader.";
+}
+
+if (!valid(volumeA) || !valid(volumeB)) {
+    insight += " Trading activity data is incomplete.";
+}
+document.getElementById("diveInsightText").innerText = insight;
+    document.getElementById("comparisonContainer").style.display = "block";
+}
+const compareButton = document.getElementById("runComparisonBtn");
+
+if (compareButton) {
+    compareButton.addEventListener("click", async function () {
+        const tickerA = document.getElementById("companyASelect").value.trim();
+        const tickerB = document.getElementById("companyBSelect").value.trim();
+
+        if (!tickerA || !tickerB) {
+            alert("Enter both company ticker symbols.");
+            return;
+        }
+
+        compareButton.disabled = true;
+        compareButton.innerText = "Loading...";
+
+        try {
+            async function getCompany(ticker) {
+                const response = await fetch(
+                    "https://dive-backend-4l7e.onrender.com/companies?search=" +
+                    encodeURIComponent(ticker)
+                );
+
+                if (!response.ok) {
+                    throw new Error("Could not load " + ticker);
+                }
+
+               const result = await response.json();
+
+const list = Array.isArray(result?.data?.data)
+    ? result.data.data
+    : Array.isArray(result?.data)
+        ? result.data
+        : Array.isArray(result?.companies)
+            ? result.companies
+            : Array.isArray(result?.results)
+                ? result.results
+                : Array.isArray(result)
+                    ? result
+                    : [];
+
+const company = list.find(item =>
+    String(item.symbol ?? item.ticker ?? item.code ?? "")
+        .toUpperCase() === ticker.toUpperCase()
+) || (list.length === 1 ? list[0] : null);
+
+if (!company) {
+    throw new Error("Company not found: " + ticker);
+}
+return {
+    name: company.name ?? company.companyName ?? ticker,
+    sharePrice: company.price ?? company.sharePrice ?? "-",
+    marketCap: company.market_cap ?? company.marketCap ?? "-",
+    high52: company.high_52wk ?? company.high52 ?? "-",
+    low52: company.low_52wk ?? company.low52 ?? "-",
+    volume: company.volume ?? "-",
+    dailyChangePercent: company.price_change_percent ?? 0,
+    weekChangePercent: company.change_7d_percent ?? 0,
+    yearChangePercent: company.change_52w_percent ?? 0
+};
+            }
+
+            const [companyA, companyB] = await Promise.all([
+                getCompany(tickerA),
+                getCompany(tickerB)
+            ]);
+
+            renderComparison(companyA, companyB);
+        } catch (error) {
+            alert("Comparison failed: " + error.message);
+        } finally {
+            compareButton.disabled = false;
+            compareButton.innerText = "Compare Live Data";
+        }
+    });
+}
+
+const compareLink = document.getElementById("navCompare");
+
+if (compareLink) {
+    compareLink.addEventListener("click", function (e) {
+        e.preventDefault();
+        const compBox = document.getElementById("comparisonContainer");
+        compBox.style.display = "block";
+        compBox.scrollIntoView({ behavior: "smooth" });
+    });
+}
+// DIVE: ALL NIGERIAN STOCK COMPANIES
+
+const seeAllCompaniesBtn = document.getElementById("seeAllCompaniesBtn");
+const allCompaniesSection = document.getElementById("allCompaniesSection");
+const companyDirectorySearch = document.getElementById("companyDirectorySearch");
+const companyDirectoryStatus = document.getElementById("companyDirectoryStatus");
+const companyDirectoryList = document.getElementById("companyDirectoryList");
+
+let allListedCompanies = [];
+
+function renderCompanyDirectory(companies) {
+    companyDirectoryList.innerHTML = "";
+
+    if (companies.length === 0) {
+        companyDirectoryStatus.textContent = "No companies found. Try another search.";
+        return;
+    }
+
+    companyDirectoryStatus.textContent = "Showing " + companies.length + " companies";
+
+    companies.forEach(function(company) {
+        const card = document.createElement("div");
+        card.className = "company-card";
+
+        const name = document.createElement("h3");
+        name.textContent = company.name || "Company name unavailable";
+
+        const ticker = document.createElement("p");
+        ticker.textContent = "Ticker: " + (company.symbol || "-");
+
+        const sector = document.createElement("p");
+        sector.textContent = "Sector: " + (company.sector || "Not available");
+        const selectButton = document.createElement("button");
+selectButton.type = "button";
+selectButton.textContent = "Research this company";
+
+selectButton.addEventListener("click", function() {
+    // Send the selected company to Research
+    const researchInput = document.getElementById("companyInput");
+    const researchButton = document.getElementById("searchBtn");
+
+    if (researchInput && researchButton) {
+        researchInput.value = company.symbol || company.name;
+        researchButton.click();
+
+        document.getElementById("research").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+
+    // Also add the company to the Compare Matrix
+    const companyA = document.getElementById("companyASelect");
+    const companyB = document.getElementById("companyBSelect");
+
+    if (!companyA || !companyB) {
+        alert("DIVE comparison fields could not be found.");
+        return;
+    }
+
+    if (!companyA.value.trim()) {
+        companyA.value = company.symbol || company.name;
+    } else if (!companyB.value.trim()) {
+        companyB.value = company.symbol || company.name;
+    } else {
+        const replaceFirst = confirm(
+            "Both comparison fields are filled. Press OK to replace the first company, or Cancel to replace the second."
+        );
+
+        if (replaceFirst) {
+            companyA.value = company.symbol || company.name;
+        } else {
+            companyB.value = company.symbol || company.name;
+        }
+    }
+});
+        const price = document.createElement("p");
+        price.textContent = "Share Price: " +
+            (company.price != null ? "₦" + Number(company.price).toLocaleString() : "Not available");
+
+        card.appendChild(name);
+card.appendChild(ticker);
+card.appendChild(sector);
+card.appendChild(price);
+card.appendChild(selectButton);
+        companyDirectoryList.appendChild(card);
+    });
+}
+
+async function loadAllCompanies() {
+    companyDirectoryStatus.textContent = "Loading companies...";
+
+    try {
+        const response = await fetch(
+            "https://dive-backend-4l7e.onrender.com/all-companies"
+        );
+
+        if (!response.ok) {
+            throw new Error("Backend returned an error");
+        }
+
+        const result = await response.json();
+
+        const companies = result &&
+            result.data &&
+            Array.isArray(result.data.data)
+                ? result.data.data
+                : [];
+
+        allListedCompanies = companies;
+        renderCompanyDirectory(allListedCompanies);
+
+    } catch (error) {
+        companyDirectoryStatus.textContent =
+            "Unable to load companies. Please try again later.";
+        console.error("DIVE company directory error:", error);
+    }
+}
+
+if (seeAllCompaniesBtn) {
+    seeAllCompaniesBtn.addEventListener("click", function() {
+        const isHidden = allCompaniesSection.style.display === "none";
+
+        allCompaniesSection.style.display = isHidden ? "block" : "none";
+
+        if (isHidden && allListedCompanies.length === 0) {
+            loadAllCompanies();
+        }
+
+        if (isHidden) {
+            allCompaniesSection.scrollIntoView({ behavior: "smooth" });
+        }
+    });
+}
+
+if (companyDirectorySearch) {
+    companyDirectorySearch.addEventListener("input", function() {
+        const searchTerm = companyDirectorySearch.value.toLowerCase().trim();
+
+        const filteredCompanies = allListedCompanies.filter(function(company) {
+            return (
+                String(company.name || "").toLowerCase().includes(searchTerm) ||
+                String(company.symbol || "").toLowerCase().includes(searchTerm) ||
+                String(company.sector || "").toLowerCase().includes(searchTerm)
+            );
+        });
+
+        renderCompanyDirectory(filteredCompanies);
+    });
+}
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="supabase-config.js"></script>
+
+<script src="supabase-client.js"></script>
+
+</body>
+</html>
