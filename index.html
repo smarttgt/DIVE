@@ -727,6 +727,10 @@ footer a:hover {
         grid-template-columns: 1fr;
     }
 }
+/* DIVE SCREEN VISIBILITY */
+[hidden] {
+    display: none !important;
+}
 </style>
 </head>
 </head>
@@ -770,7 +774,7 @@ footer a:hover {
 <div id="compareScreen" class="app-screen" hidden>
 
 <!-- DIVE Comparison Container -->
-<div id="comparisonContainer" style="display: none; margin-top: 30px; padding: 20px; background: #ffffff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+<div id="comparisonContainer" style="display: block; margin-top: 30px; padding: 20px; background: #ffffff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
   <h2>DIVE Comparison</h2>
   <p>Select or type two companies to compare live metrics side-by-side.</p>
   
@@ -841,6 +845,9 @@ footer a:hover {
 </div>
 </div>
 <!-- END DIVE COMPARE SCREEN -->
+
+ <!-- DIVE HOME SCREEN -->
+<div id="homeScreen" class="app-screen">
 
    <header class="hero-section">
     <div class="hero-content">
@@ -953,7 +960,7 @@ footer a:hover {
 
 </section>
 <!-- DIVE PORTFOLIO -->
- <div id="portfolioScreen" class="app-screen" hidden></div>
+ <div id="portfolioScreen" class="app-screen" hidden>
 <section id="portfolio" class="portfolio-section">
 
     <div class="section-heading">
@@ -978,6 +985,71 @@ footer a:hover {
             <p id="portfolioProfitLoss">₦0.00</p>
         </div>
     </div>
+    <!-- ADD STOCK FORM -->
+<div class="portfolio-add-stock">
+    <h3>Add a Stock to Your Portfolio</h3>
+    <p>Enter details of a stock you have purchased.</p>
+
+    <form id="addStockForm">
+
+        <div class="portfolio-form-group">
+            <label for="portfolioStockSymbol">Company / Stock Ticker</label>
+            <input
+                type="text"
+                id="portfolioStockSymbol"
+                placeholder="e.g. MTNN"
+                required
+            >
+        </div>
+
+        <div class="portfolio-form-row">
+            <div class="portfolio-form-group">
+                <label for="portfolioShares">Number of Shares</label>
+                <input
+                    type="number"
+                    id="portfolioShares"
+                    placeholder="e.g. 100"
+                    min="1"
+                    step="1"
+                    required
+                >
+            </div>
+
+            <div class="portfolio-form-group">
+                <label for="portfolioPurchasePrice">Purchase Price per Share (₦)</label>
+                <input
+                    type="number"
+                    id="portfolioPurchasePrice"
+                    placeholder="e.g. 1200"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+            </div>
+        </div>
+
+        <div class="portfolio-form-group">
+            <label for="portfolioPurchaseDate">Purchase Date</label>
+            <input
+                type="date"
+                id="portfolioPurchaseDate"
+                required
+            >
+        </div>
+
+        <p id="portfolioPurchaseTotal">
+            Total Purchase Amount: ₦0.00
+        </p>
+
+        <button type="submit" id="savePortfolioStock">
+            Add Stock
+        </button>
+
+        <p id="portfolioFormMessage" aria-live="polite"></p>
+
+    </form>
+</div>
+<!-- END ADD STOCK FORM -->
 
     <div class="portfolio-holdings">
         <h3>My Stock Holdings</h3>
@@ -988,6 +1060,8 @@ footer a:hover {
     </div>
 
 </section>
+</div>
+
 <!-- END DIVE PORTFOLIO -->
 <section id="research">
     <div class="section-heading">
@@ -1011,7 +1085,7 @@ footer a:hover {
     </div>
 </section>
 </div>
-<!-- END DIVE PORTFOLIO SCREEN -->
+<!-- END DIVE HOME SCREEN -->
 
     <footer>
     <p>DIVE — Company Research</p>
@@ -1487,16 +1561,96 @@ return {
     });
 }
 
+// DIVE SCREEN NAVIGATION
+
+const homeLink = document.getElementById("navHome");
+const portfolioLink = document.getElementById("navPortfolio");
+const companiesLink = document.getElementById("navCompanies");
+const researchLink = document.getElementById("navResearch");
 const compareLink = document.getElementById("navCompare");
 
-if (compareLink) {
-    compareLink.addEventListener("click", function (e) {
-        e.preventDefault();
-        const compBox = document.getElementById("comparisonContainer");
-        compBox.style.display = "block";
-        compBox.scrollIntoView({ behavior: "smooth" });
+const heroSection = document.querySelector(".hero-section");
+const dashboardSection = document.getElementById("dive-dashboard");
+const companiesSection = document.getElementById("companies");
+const researchSection = document.getElementById("research");
+const portfolioScreen = document.getElementById("portfolioScreen");
+const compareScreen = document.getElementById("compareScreen");
+
+function openDiveScreen(screen) {
+    // Hide all main screens
+    heroSection.hidden = true;
+    companiesSection.hidden = true;
+    researchSection.hidden = true;
+    portfolioScreen.hidden = true;
+    compareScreen.hidden = true;
+    dashboardSection.hidden = true;
+
+    // Show the selected screen
+    if (screen === "home") {
+        heroSection.hidden = false;
+        companiesSection.hidden = false;
+        researchSection.hidden = false;
+
+        // Reset temporary comparison selections
+        document.getElementById("companyASelect").value = "";
+        document.getElementById("companyBSelect").value = "";
+
+    } else if (screen === "portfolio") {
+        portfolioScreen.hidden = false;
+
+    } else if (screen === "compare") {
+        compareScreen.hidden = false;
+        document.getElementById("comparisonContainer").style.display = "block";
+    }
+
+    // Update active sidebar link
+    document.querySelectorAll("#dive-sidebar a").forEach(function(link) {
+        link.classList.remove("active");
     });
+
+    const activeLink = {
+        home: homeLink,
+        portfolio: portfolioLink,
+        compare: compareLink
+    }[screen];
+
+    if (activeLink) {
+        activeLink.classList.add("active");
+    }
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
+// Home
+homeLink.addEventListener("click", function(e) {
+    e.preventDefault();
+    openDiveScreen("home");
+});
+
+// Portfolio
+portfolioLink.addEventListener("click", function(e) {
+    e.preventDefault();
+    openDiveScreen("portfolio");
+});
+
+// Compare
+compareLink.addEventListener("click", function(e) {
+    e.preventDefault();
+    openDiveScreen("compare");
+});
+
+// Companies stays on Home
+companiesLink.addEventListener("click", function(e) {
+    e.preventDefault();
+    openDiveScreen("home");
+    companiesSection.scrollIntoView({ behavior: "smooth" });
+});
+
+// Research stays on Home
+researchLink.addEventListener("click", function(e) {
+    e.preventDefault();
+    openDiveScreen("home");
+    researchSection.scrollIntoView({ behavior: "smooth" });
+});
 // DIVE: ALL NIGERIAN STOCK COMPANIES
 
 const seeAllCompaniesBtn = document.getElementById("seeAllCompaniesBtn");
@@ -1653,6 +1807,29 @@ if (companyDirectorySearch) {
 <script src="supabase-config.js"></script>
 
 <script src="supabase-client.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const sharesInput = document.getElementById("portfolioShares");
+    const priceInput = document.getElementById("portfolioPurchasePrice");
+    const totalDisplay = document.getElementById("portfolioPurchaseTotal");
+
+    function calculatePurchaseTotal() {
+        const shares = Number(sharesInput.value) || 0;
+        const price = Number(priceInput.value) || 0;
+        const total = shares * price;
+
+        totalDisplay.textContent =
+            "Total Purchase Amount: ₦" +
+            total.toLocaleString("en-NG", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+    }
+
+    sharesInput.addEventListener("input", calculatePurchaseTotal);
+    priceInput.addEventListener("input", calculatePurchaseTotal);
+});
+</script>
 
 </body>
 </html>
