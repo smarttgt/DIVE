@@ -161,3 +161,7 @@ diveLogoutButton.addEventListener("click", async function () {
         alert(error.message);
     }
 });
+
+ocument.getElementById("portfolioPurchaseTotal").textContent =
+                "Total Purchase Amount: ₦0.00";
+
