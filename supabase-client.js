@@ -162,6 +162,150 @@ diveLogoutButton.addEventListener("click", async function () {
     }
 });
 
-ocument.getElementById("portfolioPurchaseTotal").textContent =
+// DIVE PORTFOLIO: ADD STOCK
+let pendingPortfolioSubmissionKey = null;
+const addStockForm = document.getElementById("addStockForm");
+
+if (addStockForm) {
+    addStockForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const message = document.getElementById("portfolioFormMessage");
+        const button = document.getElementById("savePortfolioStock");
+
+        message.textContent = "Checking your account...";
+        button.disabled = true;
+
+        try {
+            const { data, error } =
+                await window.diveSupabase.auth.getSession();
+
+            if (error) throw error;
+
+            const user = data.session?.user;
+
+            if (!user) {
+                message.textContent = "Please log in to save your holdings.";
+                return;
+            }
+
+            const { data: membership, error: memberError } =
+                await window.diveSupabase
+                    .from("memberships")
+                    .select("plan,status,expires_at")
+                    .eq("user_id", user.id)
+                    .maybeSingle();
+
+            if (memberError) throw memberError;
+
+            const premium = membership &&
+                membership.plan === "premium" &&
+                membership.status === "active" &&
+                (!membership.expires_at ||
+                 new Date(membership.expires_at) > new Date());
+
+            if (!premium) {
+                message.textContent =
+                    "Saving holdings is available to Premium members.";
+                return;
+            }
+
+            const symbol = document.getElementById("portfolioStockSymbol").value.trim().toUpperCase();
+            const shares = Number(document.getElementById("portfolioShares").value);
+            const price = Number(document.getElementById("portfolioPurchasePrice").value);
+            const date = document.getElementById("portfolioPurchaseDate").value;
+
+            if (!pendingPortfolioSubmissionKey) {
+    pendingPortfolioSubmissionKey = crypto.randomUUID();
+}
+            const { error: saveError } =
+                await window.diveSupabase
+                    .from("portfolio_holdings")
+                    .insert({
+    user_id: user.id,
+    symbol: symbol,
+    company_name: symbol,
+    shares: shares,
+    purchase_price: price,
+    purchase_date: date,
+    submission_key: pendingPortfolioSubmissionKey
+});
+                   
+            if (saveError) throw saveError;
+
+            message.textContent = "Stock saved successfully!";
+            pendingPortfolioSubmissionKey = null;
+            await loadDIVEPortfolio();
+            addStockForm.reset();
+
+            document.getElementById("portfolioPurchaseTotal").textContent =
                 "Total Purchase Amount: ₦0.00";
 
+        } catch (error) {
+    console.error("Portfolio error:", error);
+
+    if (pendingPortfolioSubmissionKey) {
+        const { data: existing, error: checkError } =
+            await window.diveSupabase
+                .from("portfolio_holdings")
+                .select("id")
+                .eq("submission_key", pendingPortfolioSubmissionKey)
+                .maybeSingle();
+
+        if (!checkError && existing) {
+            message.textContent = "Stock saved successfully!";
+            pendingPortfolioSubmissionKey = null;
+            addStockForm.reset();
+            await loadDIVEPortfolio();
+        } else {
+            message.textContent = "Unable to confirm the save. Please retry.";
+        }
+    } else {
+        message.textContent = "Error: " + error.message;
+    }
+}finally {
+            button.disabled = false;
+        }
+    });
+}
+// DIVE PORTFOLIO: LOAD SAVED HOLDINGS
+async function loadDIVEPortfolio() {
+    const list = document.getElementById("portfolioHoldingsList");
+    const emptyMessage = document.getElementById("portfolioEmptyMessage");
+
+    list.innerHTML = "";
+    emptyMessage.textContent = "Loading...";
+
+    try {
+        const { data: sessionData, error: sessionError } = await window.diveSupabase.auth.getSession();
+        if (sessionError) throw sessionError;
+        const user = sessionData.session?.user;
+        if (!user) {
+            emptyMessage.textContent = "Please log in to view your portfolio.";
+            return;
+        }
+
+        const { data: holdings, error: holdingsError } = await window.diveSupabase
+            .from("portfolio_holdings")
+            .select("symbol, company_name, shares, purchase_price, purchase_date")
+            .eq("user_id", user.id)
+            .order("purchase_date", { ascending: false });
+
+        if (holdingsError) throw holdingsError;
+
+        if (!holdings || holdings.length === 0) {
+            emptyMessage.textContent = "No holdings saved yet.";
+            return;
+        }
+
+        emptyMessage.textContent = "";
+        holdings.forEach(holding => {
+            const item = document.createElement("li");
+            item.textContent = `${holding.symbol} (${holding.company_name}): ${holding.shares} shares @ ₦${holding.purchase_price} on ${holding.purchase_date}`;
+            list.appendChild(item);
+        });
+    } catch (error) {
+        console.error("Load portfolio error:", error);
+        emptyMessage.textContent = "Error loading portfolio: " + error.message;
+    }
+}
