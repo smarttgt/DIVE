@@ -273,39 +273,72 @@ async function loadDIVEPortfolio() {
     const list = document.getElementById("portfolioHoldingsList");
     const emptyMessage = document.getElementById("portfolioEmptyMessage");
 
-    list.innerHTML = "";
-    emptyMessage.textContent = "Loading...";
+    if (!list || !emptyMessage) return;
+
+    list.textContent = "Loading...";
 
     try {
-        const { data: sessionData, error: sessionError } = await window.diveSupabase.auth.getSession();
+        const { data: sessionData, error: sessionError } =
+            await window.diveSupabase.auth.getSession();
+
         if (sessionError) throw sessionError;
+
         const user = sessionData.session?.user;
+
         if (!user) {
+            list.textContent = "";
             emptyMessage.textContent = "Please log in to view your portfolio.";
             return;
         }
 
-        const { data: holdings, error: holdingsError } = await window.diveSupabase
-            .from("portfolio_holdings")
-            .select("symbol, company_name, shares, purchase_price, purchase_date")
-            .eq("user_id", user.id)
-            .order("purchase_date", { ascending: false });
+        const { data: holdings, error: holdingsError } =
+            await window.diveSupabase
+                .from("portfolio_holdings")
+                .select("symbol, company_name, shares, purchase_price, purchase_date")
+                .eq("user_id", user.id)
+                .order("purchase_date", { ascending: false });
 
         if (holdingsError) throw holdingsError;
 
+        list.textContent = "";
+
         if (!holdings || holdings.length === 0) {
             emptyMessage.textContent = "No holdings saved yet.";
+            document.getElementById("portfolioAmountInvested").textContent = "₦0.00";
             return;
         }
 
         emptyMessage.textContent = "";
-        holdings.forEach(holding => {
+
+        let totalInvested = 0;
+
+        holdings.forEach(function(holding) {
+            const shares = Number(holding.shares);
+            const price = Number(holding.purchase_price);
+            const invested = shares * price;
+
+            totalInvested += invested;
+
             const item = document.createElement("li");
-            item.textContent = `${holding.symbol} (${holding.company_name}): ${holding.shares} shares @ ₦${holding.purchase_price} on ${holding.purchase_date}`;
+
+            item.textContent =
+                `${holding.symbol} (${holding.company_name}): ` +
+                `${shares} shares @ ₦${price.toLocaleString("en-NG")} ` +
+                `on ${holding.purchase_date}. ` +
+                `Amount invested: ₦${invested.toLocaleString("en-NG")}`;
+
             list.appendChild(item);
         });
+
+        document.getElementById("portfolioAmountInvested").textContent =
+            "₦" + totalInvested.toLocaleString("en-NG", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+
     } catch (error) {
         console.error("Load portfolio error:", error);
+        list.textContent = "";
         emptyMessage.textContent = "Error loading portfolio: " + error.message;
     }
 }
