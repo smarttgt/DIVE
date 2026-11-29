@@ -148,11 +148,26 @@ window.diveSupabase.auth.getSession().then(({ data, error }) => {
     updateDIVEAccountUI(data.session);
 });
 
-// Keep the interface updated when login status changes
+// Keep the interface and portfolio updated when login status changes
 window.diveSupabase.auth.onAuthStateChange((event, session) => {
     updateDIVEAccountUI(session);
-});
 
+    if (session && session.user) {
+        loadDIVEPortfolio();
+    } else {
+        const list = document.getElementById("portfolioHoldingsList");
+        const emptyMessage = document.getElementById("portfolioEmptyMessage");
+
+        if (list) list.textContent = "";
+        if (emptyMessage) {
+            emptyMessage.textContent = "Please log in to view your portfolio.";
+        }
+
+        document.getElementById("portfolioTotalValue").textContent = "₦0.00";
+        document.getElementById("portfolioAmountInvested").textContent = "₦0.00";
+        document.getElementById("portfolioProfitLoss").textContent = "₦0.00";
+    }
+});
 // Log out
 diveLogoutButton.addEventListener("click", async function () {
     const { error } = await window.diveSupabase.auth.signOut();
@@ -268,14 +283,15 @@ if (addStockForm) {
         }
     });
 }
-// DIVE PORTFOLIO: LOAD SAVED HOLDINGS
+// DIVE PORTFOLIO: LOAD SAVED HOLDINGS AND LIVE VALUES
 async function loadDIVEPortfolio() {
     const list = document.getElementById("portfolioHoldingsList");
     const emptyMessage = document.getElementById("portfolioEmptyMessage");
 
     if (!list || !emptyMessage) return;
 
-    list.textContent = "Loading...";
+    list.textContent = "Loading your portfolio...";
+    emptyMessage.textContent = "";
 
     try {
         const { data: sessionData, error: sessionError } =
@@ -304,37 +320,102 @@ async function loadDIVEPortfolio() {
 
         if (!holdings || holdings.length === 0) {
             emptyMessage.textContent = "No holdings saved yet.";
+
+            document.getElementById("portfolioTotalValue").textContent = "₦0.00";
             document.getElementById("portfolioAmountInvested").textContent = "₦0.00";
+            document.getElementById("portfolioProfitLoss").textContent = "₦0.00";
             return;
         }
 
-        emptyMessage.textContent = "";
-
         let totalInvested = 0;
+        let totalPortfolioValue = 0;
 
-        holdings.forEach(function(holding) {
+        for (const holding of holdings) {
             const shares = Number(holding.shares);
-            const price = Number(holding.purchase_price);
-            const invested = shares * price;
+            const purchasePrice = Number(holding.purchase_price);
+            const invested = shares * purchasePrice;
 
             totalInvested += invested;
 
             const item = document.createElement("li");
-
-            item.textContent =
-                `${holding.symbol} (${holding.company_name}): ` +
-                `${shares} shares @ ₦${price.toLocaleString("en-NG")} ` +
-                `on ${holding.purchase_date}. ` +
-                `Amount invested: ₦${invested.toLocaleString("en-NG")}`;
-
+            item.textContent = `${holding.symbol}: loading current price...`;
             list.appendChild(item);
-        });
+
+            try {
+                const response = await fetch(
+                    "https://dive-backend-4l7e.onrender.com/companies?search=" +
+                    encodeURIComponent(holding.symbol)
+                );
+
+                if (!response.ok) {
+                    throw new Error("Market data unavailable");
+                }
+
+                const result = await response.json();
+                const companies = result.data?.data || [];
+
+                const company = companies.find(function(stock) {
+                    return stock.symbol.toUpperCase() ===
+                        holding.symbol.toUpperCase();
+                });
+
+                if (!company || company.price == null) {
+                    throw new Error("Current price unavailable");
+                }
+
+                const currentPrice = Number(company.price);
+                const currentValue = shares * currentPrice;
+                const profitLoss = currentValue - invested;
+
+                totalPortfolioValue += currentValue;
+
+                item.textContent =
+                    `${holding.symbol} (${holding.company_name}): ` +
+                    `${shares} shares | Bought at ₦${purchasePrice.toLocaleString("en-NG")} | ` +
+                    `Current price ₦${currentPrice.toLocaleString("en-NG")} | ` +
+                    `Invested ₦${invested.toLocaleString("en-NG")} | ` +
+                    `Current value ₦${currentValue.toLocaleString("en-NG")} | ` +
+                    `${profitLoss >= 0 ? "Profit" : "Loss"}: ₦${Math.abs(profitLoss).toLocaleString("en-NG")}`;
+
+            } catch (priceError) {
+                console.error("Price lookup failed for", holding.symbol, priceError);
+
+                item.textContent =
+                    `${holding.symbol}: ${shares} shares | ` +
+                    `Purchase price ₦${purchasePrice.toLocaleString("en-NG")} | ` +
+                    `Invested ₦${invested.toLocaleString("en-NG")} | ` +
+                    "Current price unavailable";
+            }
+        }
+
+        const totalProfitLoss = totalPortfolioValue - totalInvested;
 
         document.getElementById("portfolioAmountInvested").textContent =
             "₦" + totalInvested.toLocaleString("en-NG", {
                 minimumFractionDigits: 2,
                 maximumFractionDigits: 2
             });
+
+        document.getElementById("portfolioTotalValue").textContent =
+            "₦" + totalPortfolioValue.toLocaleString("en-NG", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+
+        document.getElementById("portfolioProfitLoss").textContent =
+            (totalProfitLoss >= 0 ? "+" : "-") +
+            "₦" + Math.abs(totalProfitLoss).toLocaleString("en-NG", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+
+        const returnPercentage = totalInvested > 0
+            ? (totalProfitLoss / totalInvested) * 100
+            : 0;
+
+        console.log("DIVE portfolio return:", returnPercentage.toFixed(2) + "%");
+
+        emptyMessage.textContent = "";
 
     } catch (error) {
         console.error("Load portfolio error:", error);
