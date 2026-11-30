@@ -310,7 +310,7 @@ async function loadDIVEPortfolio() {
         const { data: holdings, error: holdingsError } =
             await window.diveSupabase
                 .from("portfolio_holdings")
-                .select("symbol, company_name, shares, purchase_price, purchase_date")
+             .select("id, symbol, company_name, shares, purchase_price, purchase_date")
                 .eq("user_id", user.id)
                 .order("purchase_date", { ascending: false });
 
@@ -338,8 +338,8 @@ async function loadDIVEPortfolio() {
             totalInvested += invested;
 
             const item = document.createElement("li");
-            item.textContent = `${holding.symbol}: loading current price...`;
-            list.appendChild(item);
+            item.textContent = `${holding.symbol}:`;
+list.appendChild(item);
 
             try {
                 const response = await fetch(
@@ -366,26 +366,129 @@ async function loadDIVEPortfolio() {
                 const currentPrice = Number(company.price);
                 const currentValue = shares * currentPrice;
                 const profitLoss = currentValue - invested;
+                const holdingReturn = invested > 0
+    ? (profitLoss / invested) * 100
+    : 0;
 
                 totalPortfolioValue += currentValue;
 
-                item.textContent =
-                    `${holding.symbol} (${holding.company_name}): ` +
-                    `${shares} shares | Bought at ₦${purchasePrice.toLocaleString("en-NG")} | ` +
-                    `Current price ₦${currentPrice.toLocaleString("en-NG")} | ` +
-                    `Invested ₦${invested.toLocaleString("en-NG")} | ` +
-                    `Current value ₦${currentValue.toLocaleString("en-NG")} | ` +
-                    `${profitLoss >= 0 ? "Profit" : "Loss"}: ₦${Math.abs(profitLoss).toLocaleString("en-NG")}`;
+                const details = document.createElement("span");
 
-            } catch (priceError) {
-                console.error("Price lookup failed for", holding.symbol, priceError);
+details.textContent =
+    `${holding.symbol} (${holding.company_name}): ` +
+    `${shares} shares | Bought at ₦${purchasePrice.toLocaleString("en-NG")} | ` +
+    `Current price ₦${currentPrice.toLocaleString("en-NG")} | ` +
+    `Invested ₦${invested.toLocaleString("en-NG")} | ` +
+    `Current value ₦${currentValue.toLocaleString("en-NG")} | ` +
+    `${profitLoss >= 0 ? "Profit" : "Loss"}: ₦${Math.abs(profitLoss).toLocaleString("en-NG")} | ` +
+    `Return: ${holdingReturn >= 0 ? "+" : ""}${holdingReturn.toFixed(2)}%`;
 
-                item.textContent =
-                    `${holding.symbol}: ${shares} shares | ` +
-                    `Purchase price ₦${purchasePrice.toLocaleString("en-NG")} | ` +
-                    `Invested ₦${invested.toLocaleString("en-NG")} | ` +
-                    "Current price unavailable";
-            }
+item.appendChild(details);
+const editButton = document.createElement("button");
+editButton.type = "button";
+editButton.textContent = "Edit";
+editButton.style.marginLeft = "10px";
+
+editButton.addEventListener("click", function () {
+    const newShares = prompt(
+        "Enter the corrected number of shares:",
+        holding.shares
+    );
+
+    if (newShares === null) return;
+
+    const newPrice = prompt(
+        "Enter the corrected purchase price:",
+        holding.purchase_price
+    );
+
+    if (newPrice === null) return;
+
+    const newDate = prompt(
+        "Enter the purchase date (YYYY-MM-DD):",
+        holding.purchase_date
+    );
+
+    if (newDate === null) return;
+
+    updateDIVEHolding(
+        holding.id,
+        user.id,
+        newShares,
+        newPrice,
+        newDate
+    );
+});
+
+const deleteButton = document.createElement("button");
+deleteButton.type = "button";
+deleteButton.textContent = "Delete";
+deleteButton.style.marginLeft = "10px";
+
+deleteButton.addEventListener("click", async function () {
+    const confirmed = confirm(
+        `Are you sure you want to delete this ${holding.symbol} holding?`
+    );
+
+    if (!confirmed) return;
+
+    deleteButton.disabled = true;
+    deleteButton.textContent = "Deleting...";
+
+    try {
+        const { error } = await window.diveSupabase
+            .from("portfolio_holdings")
+            .delete()
+            .eq("id", holding.id)
+            .eq("user_id", user.id);
+
+        if (error) throw error;
+
+        await loadDIVEPortfolio();
+
+    } catch (error) {
+        console.error("Delete holding error:", error);
+        alert("Unable to delete holding: " + error.message);
+        deleteButton.disabled = false;
+        deleteButton.textContent = "Delete";
+    }
+});
+
+item.appendChild(editButton);
+item.appendChild(deleteButton);
+
+           } catch (error) {
+    console.error("Load holding error:", holding.symbol, error);
+
+    item.textContent = `${holding.symbol}: ${error.message}`;
+
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.textContent = "Delete";
+
+    deleteButton.addEventListener("click", async function () {
+        if (!confirm(`Delete this ${holding.symbol} holding?`)) return;
+
+        deleteButton.disabled = true;
+
+        try {
+            const { error: deleteError } = await window.diveSupabase
+                .from("portfolio_holdings")
+                .delete()
+                .eq("id", holding.id)
+                .eq("user_id", user.id);
+
+            if (deleteError) throw deleteError;
+
+            await loadDIVEPortfolio();
+        } catch (deleteError) {
+            alert("Unable to delete: " + deleteError.message);
+            deleteButton.disabled = false;
+        }
+    });
+
+    item.appendChild(deleteButton);
+}
         }
 
         const totalProfitLoss = totalPortfolioValue - totalInvested;
@@ -421,5 +524,47 @@ async function loadDIVEPortfolio() {
         console.error("Load portfolio error:", error);
         list.textContent = "";
         emptyMessage.textContent = "Error loading portfolio: " + error.message;
+    }
+}
+// DIVE PORTFOLIO: UPDATE A HOLDING
+async function updateDIVEHolding(id, userId, newShares, newPrice, newDate) {
+    const shares = Number(newShares);
+    const price = Number(newPrice);
+
+    if (!Number.isInteger(shares) || shares <= 0) {
+        alert("Please enter a valid whole number of shares.");
+        return;
+    }
+
+    if (!Number.isFinite(price) || price <= 0) {
+        alert("Please enter a valid purchase price.");
+        return;
+    }
+
+    if (!newDate || !/^\d{4}-\d{2}-\d{2}$/.test(newDate)) {
+        alert("Please enter a valid purchase date in YYYY-MM-DD format.");
+        return;
+    }
+
+    try {
+        const { error } = await window.diveSupabase
+            .from("portfolio_holdings")
+            .update({
+                shares: shares,
+                purchase_price: price,
+                purchase_date: newDate
+            })
+            .eq("id", id)
+            .eq("user_id", userId);
+
+        if (error) throw error;
+
+        alert("Holding updated successfully!");
+
+        await loadDIVEPortfolio();
+
+    } catch (error) {
+        console.error("Update holding error:", error);
+        alert("Unable to update holding: " + error.message);
     }
 }
