@@ -572,6 +572,36 @@ footer a:hover {
         padding: 0;
         box-sizing: border-box;
     }
+    /* MOBILE COMPARISON TABLE */
+.comparison-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.comparison-table {
+    min-width: 560px;
+    width: 100%;
+}
+
+.comparison-table th,
+.comparison-table td {
+    white-space: normal;
+    padding: 12px;
+    font-size: 13px;
+}
+
+.insight-box {
+    width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+    margin-bottom: 25px;
+}
+
+/* Keep content clear of bottom navigation */
+body {
+    padding-bottom: 120px;
+}
 }
 /* DIVE PROFESSIONAL HOMEPAGE HERO */
 
@@ -869,6 +899,7 @@ footer a:hover {
   </div>
 
   <!-- Dynamic Comparison Table -->
+   <div class="comparison-table-wrapper">
   <table class="comparison-table">
     <thead>
       <tr>
@@ -905,6 +936,8 @@ footer a:hover {
       </tr>
     </tbody>
   </table>
+  </div>
+
 
   <!-- DIVE Insight Section -->
   <div class="insight-box" style="margin-top: 20px;">
